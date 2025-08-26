@@ -1,23 +1,21 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react"
-import { Customer, DashboardStats, TopViewType, TopViewInfo } from "@/lib/types"
+import { Customer, DashboardStats, TopViewType, TopViewInfo, CustomerWithDetails, InterviewRecord, CustomerCharacteristic, CustomerIssue } from "@/lib/types"
+import RecordsManager from "@/components/records-manager"
+import ChatModal from "@/components/chat-modal"
 import { 
-  getCustomers,
-  getCustomerById, 
-  getDailyUsageByCustomerId, 
-  getMonthlyUsageByCustomerId,
-  getDailyStats,
-  getAvailableMonths,
-  getAvailableDays,
+  fetchCustomersPage,
+  fetchAvailableMonthsLight,
+  fetchAvailableDaysLight,
   TOP_VIEW_INFO_LIST,
-  getTopCustomersByType,
-  getConsolidatedMonthlyUsage,
-  getConsolidatedDailyUsage,
-  getCustomerWithDetails,
-  getInterviewRecordsByCustomerId,
-  getCharacteristicByCustomerId,
-  getIssuesByCustomerId
+  fetchTopCustomers,
+  fetchCustomerDetails,
+  fetchDailyUsageByCustomerId,
+  fetchMonthlyUsageByCustomerId,
+  fetchInterviewRecordsByCustomerId,
+  fetchCharacteristicByCustomerId,
+  fetchIssuesByCustomerId
 } from "@/lib/data"
 
 // Web Speech API 타입 선언
@@ -48,6 +46,7 @@ import {
   AlertCircle,
   Mic,
   MicOff,
+  X,
   User,
   CreditCard,
   ClipboardList,
@@ -73,10 +72,10 @@ import {
 import { XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area, BarChart, Bar, LineChart, Line } from "recharts"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select"
-import ReactMarkdown from "react-markdown"
-import remarkGfm from "remark-gfm"
+import { useToast } from "@/hooks/use-toast"
 
 export default function Dashboard() {
+  const { toast } = useToast()
   const [customers, setCustomers] = useState<Customer[]>([])
   const [filteredCustomers, setFilteredCustomers] = useState<Customer[]>([])
   const [topCustomers, setTopCustomers] = useState<Customer[]>([])
@@ -91,23 +90,6 @@ export default function Dashboard() {
   
   // 채팅 관련 상태
   const [isChatOpen, setIsChatOpen] = useState(false)
-  const [chatMessages, setChatMessages] = useState<Array<{id?: string, text: string, isUser: boolean, timestamp: Date}>>([])
-  const [chatInput, setChatInput] = useState("")
-  const [isChatListening, setIsChatListening] = useState(false)
-  const [chatRecognition, setChatRecognition] = useState<any>(null)
-  const [isChatLoading, setIsChatLoading] = useState(false)
-  const [conversationId, setConversationId] = useState<string>("")
-  // 보고서 모드 상태
-  const [reportQuery, setReportQuery] = useState("")
-  const [reportContent, setReportContent] = useState("")
-  const [isChatComposing, setIsChatComposing] = useState(false)
-  const chatInputRef = useRef<HTMLTextAreaElement | null>(null)
-  // 모바일 슬라이드-다운 닫기 상태
-  const [dragStartY, setDragStartY] = useState<number | null>(null)
-  const [dragTranslateY, setDragTranslateY] = useState(0)
-  const [isDraggingModal, setIsDraggingModal] = useState(false)
-  // 면담 기록 중요도 상태 (id -> importance)
-  const [interviewImportance, setInterviewImportance] = useState<Record<string, 'low' | 'medium' | 'high' | 'critical'>>({})
   
   // 기간 선택 관련 상태
   const [periodType, setPeriodType] = useState<'daily' | 'monthly'>('monthly')
@@ -123,34 +105,36 @@ export default function Dashboard() {
   // TOP 10 뷰 타입 관련 상태
   const [currentTopViewType, setCurrentTopViewType] = useState<TopViewType>('monthly-top10')
   const [isTopViewDropdownOpen, setIsTopViewDropdownOpen] = useState(false)
-  const chatScrollRef = useRef<HTMLDivElement | null>(null)
-  const chatListRef = useRef<HTMLDivElement | null>(null)
+
+  // Supabase 기반 추가 상태
+  const [customerDetails, setCustomerDetails] = useState<CustomerWithDetails | null>(null)
+  const [interviewList, setInterviewList] = useState<InterviewRecord[]>([])
+  const [characteristic, setCharacteristic] = useState<CustomerCharacteristic | null>(null)
+  const [issuesList, setIssuesList] = useState<CustomerIssue[]>([])
+  const [dailyUsageCombined, setDailyUsageCombined] = useState<any[]>([])
+  const [monthlyUsageCombined, setMonthlyUsageCombined] = useState<any[]>([])
 
   // 데이터 로딩
   useEffect(() => {
     const loadData = async () => {
       try {
-        // 전체 고객 데이터 로드
-        const allCustomers = getCustomers()
+        // 고객 목록 (페이지 1)
+        const allCustomers = await fetchCustomersPage({ page: 1, limit: 20 })
         setCustomers(allCustomers)
-        
-        // 사용 가능한 기간 데이터 로드
-        const months = getAvailableMonths()
-        const days = getAvailableDays()
-        
+
+        // 기간 옵션 (경량)
+        const [months, days] = await Promise.all([
+          fetchAvailableMonthsLight(36),
+          fetchAvailableDaysLight(60)
+        ])
         setAvailableMonths(months)
         setAvailableDays(days)
-        
-        // 기본값 설정 (월별이 기본)
-        const defaultMonth = months[0] || { year: 2025, month: 7, label: "2025년 7월" }
+
+        const defaultMonth = months[0] || null
         const defaultDay = days[0] || null
-        
         setSelectedMonth(defaultMonth)
         setSelectedDay(defaultDay)
-        if (months.length > 0) {
-          setYearFilter(months[0].year)
-        }
-        
+        if (defaultMonth) setYearFilter(defaultMonth.year)
       } catch (error) {
         console.error("데이터 로딩 실패:", error)
       } finally {
@@ -173,19 +157,67 @@ export default function Dashboard() {
       currentTopViewType === 'monthly-overdue'
     ) {
       if (selectedMonth) {
-        nextTop = getTopCustomersByType(
-          currentTopViewType,
-          selectedMonth.year,
-          selectedMonth.month,
-          undefined,
-          undefined,
-          10
-        )
+        fetchTopCustomers(currentTopViewType, selectedMonth.year, selectedMonth.month, 10)
+          .then(setTopCustomers)
       }
     }
-    setTopCustomers(nextTop)
     // filteredCustomers는 별도 useEffect([searchTerm, customers, topCustomers])에서 갱신됨
   }, [currentTopViewType, selectedMonth])
+
+  // 선택 고객 상세/기록/사용량 로딩
+  useEffect(() => {
+    let cancelled = false
+    ;(async () => {
+      if (!selectedCustomer) {
+        setCustomerDetails(null)
+        setInterviewList([])
+        setCharacteristic(null)
+        setIssuesList([])
+        setDailyUsageCombined([])
+        setMonthlyUsageCombined([])
+        return
+      }
+      const idList = selectedCustomer.id.includes(',') ? selectedCustomer.id.split(',') : [selectedCustomer.id]
+
+      const [details, interviews, ch, issues] = await Promise.all([
+        fetchCustomerDetails(selectedCustomer.id),
+        fetchInterviewRecordsByCustomerId(selectedCustomer.id),
+        fetchCharacteristicByCustomerId(selectedCustomer.id),
+        fetchIssuesByCustomerId(selectedCustomer.id)
+      ])
+      if (!cancelled) {
+        setCustomerDetails(details || null)
+        setInterviewList(interviews)
+        setCharacteristic(ch || null)
+        setIssuesList(issues)
+      }
+
+      // Daily/Monthly usage (병합)
+      const dailyLists = await Promise.all(idList.map(id => fetchDailyUsageByCustomerId(id, '2025-08-01', '2025-08-31')))
+      const allDaily = dailyLists.flat()
+      const dailyGrouped = new Map<string, any>()
+      allDaily.forEach(item => {
+        const existing = dailyGrouped.get(item.usage_date)
+        if (existing) dailyGrouped.set(item.usage_date, { ...existing, usage_amount: existing.usage_amount + item.usage_amount })
+        else dailyGrouped.set(item.usage_date, { ...item })
+      })
+      const dailySorted = Array.from(dailyGrouped.values()).sort((a, b) => new Date(a.usage_date).getTime() - new Date(b.usage_date).getTime())
+      if (!cancelled) setDailyUsageCombined(dailySorted)
+
+      const monthlyLists = await Promise.all(idList.map(id => fetchMonthlyUsageByCustomerId(id)))
+      const allMonthly = monthlyLists.flat()
+      const monthlyGrouped = new Map<string, any>()
+      allMonthly.forEach(item => {
+        const key = `${item.year}-${item.month}`
+        const existing = monthlyGrouped.get(key)
+        if (existing) monthlyGrouped.set(key, { ...existing, usage_amount: existing.usage_amount + item.usage_amount })
+        else monthlyGrouped.set(key, { ...item })
+      })
+      const monthlySorted = Array.from(monthlyGrouped.values()).sort((a, b) => (a.year * 100 + a.month) - (b.year * 100 + b.month))
+      if (!cancelled) setMonthlyUsageCombined(monthlySorted)
+    })()
+    return () => { cancelled = true }
+  }, [selectedCustomer])
 
   // 음성 인식 초기화 (검색용)
   useEffect(() => {
@@ -219,52 +251,26 @@ export default function Dashboard() {
     }
   }, [])
 
-  // 채팅용 음성 인식 초기화
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition
-      if (SpeechRecognition) {
-        const chatSpeechRecognition = new SpeechRecognition()
-        chatSpeechRecognition.continuous = false
-        chatSpeechRecognition.interimResults = false
-        chatSpeechRecognition.lang = 'ko-KR'
-        
-        chatSpeechRecognition.onstart = () => {
-          setIsChatListening(true)
-        }
-        
-        chatSpeechRecognition.onresult = (event: any) => {
-          const transcript = event.results[0][0].transcript
-          setChatInput(transcript)
-        }
-        
-        chatSpeechRecognition.onend = () => {
-          setIsChatListening(false)
-        }
-        
-        chatSpeechRecognition.onerror = () => {
-          setIsChatListening(false)
-        }
-        
-        setChatRecognition(chatSpeechRecognition)
-      }
-    }
-  }, [])
 
-  // 검색 필터링
+  // 검색 필터링: 서버 쿼리 기반으로 변경 (페이지 제한으로 누락 방지)
   useEffect(() => {
-    if (searchTerm) {
-      const filtered = customers.filter(
-        (customer) =>
-          customer.company_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          customer.customer_code.toLowerCase().includes(searchTerm.toLowerCase()),
-      )
-      setFilteredCustomers(filtered)
-    } else {
-      // 검색어가 없으면 TOP 10 표시
-      setFilteredCustomers(topCustomers)
-    }
-  }, [searchTerm, customers, topCustomers])
+    let cancelled = false
+    ;(async () => {
+      const term = searchTerm.trim()
+      if (term.length > 0) {
+        try {
+          const result = await fetchCustomersPage({ query: term, page: 1, limit: 100 })
+          if (!cancelled) setFilteredCustomers(result)
+        } catch (e) {
+          console.error('검색 실패:', e)
+          if (!cancelled) setFilteredCustomers([])
+        }
+      } else {
+        if (!cancelled) setFilteredCustomers(topCustomers)
+      }
+    })()
+    return () => { cancelled = true }
+  }, [searchTerm, topCustomers])
   
   // 드롭다운 외부 클릭시 닫기
   useEffect(() => {
@@ -321,114 +327,13 @@ export default function Dashboard() {
     }
   }
 
-  // 채팅 관련 함수들
-  const startChatListening = () => {
-    if (chatRecognition && !isChatListening) {
-      chatRecognition.start()
-    }
+  const handleLogin = () => {
+    toast({
+      title: "준비중입니다",
+      description: "로그인 기능이 준비중입니다.",
+    })
   }
 
-  const stopChatListening = () => {
-    if (chatRecognition && isChatListening) {
-      chatRecognition.stop()
-    }
-  }
-
-  const sendChatMessage = async (preset?: string) => {
-    const source = preset ?? chatInput
-    if (!source.trim() || isChatLoading || isChatComposing) return
-    const currentQuery = source.trim()
-    setReportQuery(currentQuery)
-    setReportContent("")
-    setChatInput("")
-    if (chatInputRef.current) chatInputRef.current.value = ""
-    setIsChatLoading(true)
-
-    try {
-      const response = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query: currentQuery, conversationId, userId: 'user-001' }),
-      })
-      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`)
-      const reader = response.body?.getReader()
-      if (!reader) throw new Error('응답 스트림을 읽을 수 없습니다.')
-      const decoder = new TextDecoder()
-      let buffer = ''
-      while (true) {
-        const { done, value } = await reader.read()
-        if (done) break
-        buffer += decoder.decode(value, { stream: true })
-        const lines = buffer.split('\n')
-        buffer = lines.pop() || ''
-        for (const line of lines) {
-          if (!line.trim() || !line.startsWith('data: ')) continue
-          const data = line.slice(6)
-          if (data === '[DONE]') break
-          try {
-            const eventData = JSON.parse(data)
-            if (eventData.conversation_id && !conversationId) setConversationId(eventData.conversation_id)
-            if (eventData.event === 'agent_message' && typeof eventData.answer === 'string') {
-              // 토큰 누적
-              setReportContent(prev => prev + eventData.answer)
-            } else if (eventData.event === 'message_replace' && typeof eventData.answer === 'string') {
-              // 최종 전체 메시지로 교체
-              setReportContent(eventData.answer)
-            } // 기타 이벤트(agent_thought 등)는 무시
-          } catch (e) {
-            console.error('스트림 파싱 오류', e)
-          }
-        }
-      }
-    } catch (error) {
-      console.error('보고서 스트리밍 오류:', error)
-      setReportContent(prev => prev + "\n\n> 오류가 발생했습니다. 잠시 후 다시 시도해주세요.")
-    } finally {
-      setIsChatLoading(false)
-    }
-  }
-
-  // 채팅 자동 스크롤: 보고서 스트리밍/변경 시 하단으로 이동
-  useEffect(() => {
-    const scroller = chatScrollRef.current
-    if (!scroller) return
-    // 스크롤 하단으로 이동
-    scroller.scrollTo({ top: scroller.scrollHeight, behavior: 'smooth' })
-  }, [reportContent, isChatLoading])
-
-  const handleChatKeyPress = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (isChatComposing) return
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault()
-      sendChatMessage()
-    }
-  }
-
-  // 모바일: 아래로 드래그하면 닫기
-  const handleModalTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.touches.length !== 1) return
-    setDragStartY(e.touches[0].clientY)
-    setIsDraggingModal(true)
-  }
-
-  const handleModalTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (dragStartY == null) return
-    const currentY = e.touches[0].clientY
-    const delta = currentY - dragStartY
-    if (delta > 0) {
-      setDragTranslateY(delta)
-    }
-  }
-
-  const handleModalTouchEnd = () => {
-    const CLOSE_THRESHOLD = 140
-    if (dragTranslateY > CLOSE_THRESHOLD) {
-      setIsChatOpen(false)
-    }
-    setDragStartY(null)
-    setIsDraggingModal(false)
-    setDragTranslateY(0)
-  }
 
   const getSteamTypeBadge = (steamType: string) => {
     if (steamType === 'both') {
@@ -448,19 +353,20 @@ export default function Dashboard() {
   }
 
   const getCustomerUsage = (customer: any) => {
-    // topCustomers에서 이미 계산된 currentUsage 사용
-    if ('currentUsage' in customer) {
-      return customer.currentUsage
+    // TOP 10 결과: 서버에서 계산된 사용량 필드(current_usage) 우선
+    if (customer && (customer.current_usage != null || (customer as any).currentUsage != null)) {
+      return Number((customer as any).current_usage ?? (customer as any).currentUsage ?? 0)
     }
-    
-    // 일반 검색 결과의 경우 실시간 계산
+    // 일반 검색 결과의 경우 선택 기간 기준 계산
     if (periodType === 'monthly' && selectedMonth) {
-      return getConsolidatedMonthlyUsage(customer.id, selectedMonth.year, selectedMonth.month)
-    // 주간 제거됨
-    } else if (periodType === 'daily' && selectedDay) {
-      return getConsolidatedDailyUsage(customer.id, selectedDay.date)
+      const usage = monthlyUsageCombined.find((u:any) => u.customer_id === customer.id && u.year === selectedMonth.year && u.month === selectedMonth.month)
+      return Number(usage?.usage_amount ?? 0)
     }
-    
+    // 주간 제거됨 → 일간만 처리
+    if (periodType === 'daily' && selectedDay) {
+      const usage = dailyUsageCombined.find((u:any) => u.customer_id === customer.id && u.usage_date === selectedDay.date)
+      return Number(usage?.usage_amount ?? 0)
+    }
     return 0
   }
   
@@ -523,14 +429,27 @@ export default function Dashboard() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
             {/* 헤더 */}
             <div className="mb-8 sm:mb-12">
-              <div className="mb-6 flex items-center gap-3">
-                <img 
-                  src="/images/gs-logo.png" 
-                  alt="GS포천그린에너지" 
-                  className="h-8 w-auto"
-                />
-                <span className="text-2xl font-semibold text-gray-800">BizHub</span>
+              <div className="flex items-center justify-between mb-1">
+                <div 
+                  className="flex items-center gap-2 cursor-pointer select-none"
+                  onClick={() => typeof window !== 'undefined' && window.location.reload()}
+                  title="홈으로"
+                >
+                  <img 
+                    src="/images/gs-logo.png" 
+                    alt="Flow" 
+                    className="h-7 w-auto"
+                  />
+                  <span className="text-xl font-semibold text-blue-600">FLOW</span>
+                </div>
+                <button 
+                  onClick={handleLogin}
+                  className="p-2 rounded-full hover:bg-gray-100 transition-colors"
+                >
+                  <User className="h-6 w-6 text-gray-400 hover:text-gray-600" />
+                </button>
               </div>
+              <p className="text-xs text-gray-500 ml-9">GS포천그린에너지 수용가 관리 포털</p>
             </div>
 
             {/* 검색바 */}
@@ -538,11 +457,22 @@ export default function Dashboard() {
               <div className="relative">
                 <Search className="absolute left-5 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
                 <Input
-                  placeholder="수용가명, 코드로 검색"
+                  placeholder="고객명, 코드로 검색"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="pl-12 pr-16 h-16 border border-gray-200 rounded-3xl bg-white focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 text-lg placeholder:text-gray-500 toss-shadow-sm"
                 />
+                {searchTerm && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchTerm("")}
+                    className="absolute right-14 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-100"
+                    aria-label="검색 초기화"
+                    title="검색 초기화"
+                  >
+                    <X className="h-4 w-4 text-gray-400" />
+                  </button>
+                )}
                 <Button
                   type="button"
                   variant="ghost"
@@ -781,7 +711,7 @@ export default function Dashboard() {
                       </div>
                       <div>
                         <h3 className="font-semibold text-gray-900 text-lg mb-1">기본 정보</h3>
-                        <p className="text-sm text-gray-600">수용가명, 대표자, 계약 정보</p>
+                        <p className="text-sm text-gray-600">고객명, 대표자, 계약 정보</p>
                       </div>
                     </div>
                     <ArrowUpRight className="h-5 w-5 text-gray-400 group-hover:text-primary" />
@@ -835,7 +765,7 @@ export default function Dashboard() {
                       </div>
                       <div>
                         <h3 className="font-semibold text-gray-900 text-lg mb-1">기록 관리</h3>
-                        <p className="text-sm text-gray-600">면담 기록, 수용가 특성, 최근 이슈</p>
+                        <p className="text-sm text-gray-600">면담 기록, 고객 특성, 최근 이슈</p>
                       </div>
                     </div>
                     <ArrowUpRight className="h-5 w-5 text-gray-400 group-hover:text-primary" />
@@ -855,7 +785,7 @@ export default function Dashboard() {
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     <div>
-                      <p className="text-sm text-gray-600 mb-1">수용가명</p>
+                      <p className="text-sm text-gray-600 mb-1">고객명</p>
                       <p className="text-lg font-semibold text-gray-900">{selectedCustomer.company_name}</p>
                     </div>
                     <div>
@@ -897,59 +827,13 @@ export default function Dashboard() {
                   // 데이터 로딩 - consolidated ID 처리
                   const customerIds = selectedCustomer.id.includes(',') ? selectedCustomer.id.split(',') : [selectedCustomer.id]
                   
-                  // 모든 ID에서 데이터를 가져와서 합산
-                  const getAllDailyUsage = () => {
-                    let allUsage: any[] = []
-                    customerIds.forEach(id => {
-                      const usage = getDailyUsageByCustomerId(id, '2025-08-01', '2025-08-31')
-                      allUsage = allUsage.concat(usage)
-                    })
-                    
-                    // 날짜별로 그룹화하고 합산
-                    const groupedUsage = new Map()
-                    allUsage.forEach(item => {
-                      const existing = groupedUsage.get(item.usage_date)
-                      if (existing) {
-                        groupedUsage.set(item.usage_date, { ...existing, usage_amount: existing.usage_amount + item.usage_amount })
-                      } else {
-                        groupedUsage.set(item.usage_date, { ...item })
-                      }
-                    })
-                    
-                    return Array.from(groupedUsage.values()).sort((a, b) => new Date(a.usage_date).getTime() - new Date(b.usage_date).getTime())
-                  }
+                  // 일/월 데이터는 useEffect로 병합된 상태 사용
                   
                   // 주간 집계 제거됨
                   
-                  const getAllMonthlyUsage = () => {
-                    let allUsage: any[] = []
-                    customerIds.forEach(id => {
-                      const usage = getMonthlyUsageByCustomerId(id)
-                      allUsage = allUsage.concat(usage)
-                    })
-                    
-                    // 월별로 그룹화하고 합산
-                    const groupedUsage = new Map()
-                    allUsage.forEach(item => {
-                      const key = `${item.year}-${item.month}`
-                      const existing = groupedUsage.get(key)
-                      if (existing) {
-                        groupedUsage.set(key, { ...existing, usage_amount: existing.usage_amount + item.usage_amount })
-                      } else {
-                        groupedUsage.set(key, { ...item })
-                      }
-                    })
-                    
-                    return Array.from(groupedUsage.values()).sort((a, b) => {
-                      const dateA = a.year * 100 + a.month
-                      const dateB = b.year * 100 + b.month
-                      return dateA - dateB
-                    })
-                  }
-
-                  const dailyUsage = getAllDailyUsage()
+                  const dailyUsage = dailyUsageCombined as any[]
                   // 주간 데이터 제거됨
-                  const monthlyUsage = getAllMonthlyUsage()
+                  const monthlyUsage = monthlyUsageCombined as any[]
                   
                   return (
                     <>
@@ -979,14 +863,14 @@ export default function Dashboard() {
                           <TabsContent value="daily" className="space-y-4">
                             {(() => {
                               const selected = selectedDay || availableDays[0]
-                              const selectedUsage = selected ? (dailyUsage.find(u => u.usage_date === selected.date)?.usage_amount || 0) : 0
+                              const selectedUsage = selected ? (Number(dailyUsage.find((u:any) => u.usage_date === selected.date)?.usage_amount ?? 0)) : 0
                               const monthLabel = selected ? `${selected.year}년 ${selected.month}월` : ''
-                              const totalMonthly = dailyUsage.reduce((sum, u) => sum + u.usage_amount, 0)
+                              const totalMonthly = dailyUsage.reduce((sum: number, u: any) => sum + Number(u.usage_amount ?? 0), 0)
                               const averageDaily = dailyUsage.length > 0 ? totalMonthly / dailyUsage.length : 0
-                              const maxDailyUsage = dailyUsage.length > 0 ? Math.max(...dailyUsage.map(u => u.usage_amount)) : 0
+                              const maxDailyUsage = dailyUsage.length > 0 ? Math.max(...dailyUsage.map((u:any) => Number(u.usage_amount ?? 0))) : 0
 
                               const previousDayUsage = selected && dailyUsage.length > 1 
-                                ? dailyUsage[dailyUsage.findIndex(u => u.usage_date === selected.date) - 1]?.usage_amount || 0
+                                ? Number(dailyUsage[dailyUsage.findIndex((u:any) => u.usage_date === selected.date) - 1]?.usage_amount ?? 0)
                                 : 0
                               const dailyChange = previousDayUsage > 0 
                                 ? ((selectedUsage - previousDayUsage) / previousDayUsage * 100)
@@ -1062,7 +946,7 @@ export default function Dashboard() {
                                         <AreaChart 
                                           data={dailyUsage.map(u => ({
                                             날짜: new Date(u.usage_date).getDate(),
-                                            사용량: u.usage_amount
+                                            사용량: Number((u as any).usage_amount ?? 0)
                                           }))} 
                                           margin={{ top: 5, right: 5, left: 5, bottom: 5 }}
                                         >
@@ -1097,7 +981,7 @@ export default function Dashboard() {
                                               {new Date(item.usage_date).getFullYear()}년 {new Date(item.usage_date).getMonth()+1}월 {new Date(item.usage_date).getDate()}일
                                             </span>
                                             <span className="font-semibold text-gray-900">
-                                              {item.usage_amount.toFixed(1)}톤
+                                              {Number((item as any).usage_amount ?? 0).toFixed(1)}톤
                                             </span>
                                           </div>
                                         ))}
@@ -1336,7 +1220,7 @@ export default function Dashboard() {
                   </div>
                   
                   {(() => {
-                    const details = getCustomerWithDetails(selectedCustomer.id)
+                    const details = customerDetails
                     const setting = details?.setting
                     if (!setting) return null
 
@@ -1413,455 +1297,47 @@ export default function Dashboard() {
             )}
 
             {currentView === "records" && selectedCustomer && (
-              <div className="max-w-6xl mx-auto">
-                <Tabs defaultValue="interview" className="w-full">
-                  <TabsList className="grid w-full grid-cols-3 bg-gray-50 rounded-2xl p-2 h-12">
-                    <TabsTrigger 
-                      value="interview" 
-                      className="data-[state=active]:bg-white data-[state=active]:shadow-sm rounded-xl font-medium"
-                    >
-                      <Users className="h-4 w-4 mr-2" />
-                      면담 기록
-                    </TabsTrigger>
-                    <TabsTrigger 
-                      value="characteristics" 
-                      className="data-[state=active]:bg-white data-[state=active]:shadow-sm rounded-xl font-medium"
-                    >
-                      <Building2 className="h-4 w-4 mr-2" />
-                      수용가 특성
-                    </TabsTrigger>
-                    <TabsTrigger 
-                      value="issues" 
-                      className="data-[state=active]:bg-white data-[state=active]:shadow-sm rounded-xl font-medium"
-                    >
-                      <AlertTriangle className="h-4 w-4 mr-2" />
-                      최근 이슈
-                    </TabsTrigger>
-                  </TabsList>
-
-                  <TabsContent value="interview" className="mt-6">
-                    <div className="bg-white rounded-2xl p-6 border border-gray-200">
-                      <div className="space-y-4">
-                        {getInterviewRecordsByCustomerId(selectedCustomer.id).map((rec) => (
-                          <div key={rec.id} className="bg-gray-50 rounded-xl p-5">
-                            <div className="flex items-center justify-between mb-3">
-                              <div className="flex items-center gap-3">
-                                <h4 className="font-semibold text-gray-900">{rec.title}</h4>
-                                {rec.importance === 'critical' && <Badge className="bg-red-50 text-red-700 border-red-200">중요도: 매우 높음</Badge>}
-                                {rec.importance === 'high' && <Badge className="bg-orange-50 text-orange-700 border-orange-200">중요도: 높음</Badge>}
-                                {rec.importance === 'medium' && <Badge className="bg-yellow-50 text-yellow-700 border-yellow-200">중요도: 보통</Badge>}
-                                {rec.importance === 'low' && <Badge className="bg-gray-50 text-gray-700 border-gray-200">중요도: 낮음</Badge>}
-                              </div>
-                            </div>
-                            <div className="mb-2 -mt-2 text-sm text-gray-500">{rec.date.replaceAll('-', '.')}</div>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                              <div>
-                                <p className="text-sm text-gray-600 mb-1">담당자</p>
-                                <p className="text-sm font-medium text-gray-900">{rec.owner_name}</p>
-                              </div>
-                              <div>
-                                <p className="text-sm text-gray-600 mb-1">참석자</p>
-                                <p className="text-sm font-medium text-gray-900">{rec.attendees.join(', ')}</p>
-                              </div>
-                              <div className="md:col-span-2">
-                                <p className="text-sm text-gray-600 mb-1">중요도</p>
-                                <div className="w-48">
-                                  <Select
-                                    value={interviewImportance[rec.id] || rec.importance}
-                                    onValueChange={(val) => setInterviewImportance((prev) => ({...prev, [rec.id]: val as any}))}
-                                  >
-                                    <SelectTrigger className="h-9">
-                                      <SelectValue placeholder="중요도 선택" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                      <SelectItem value="low">낮음</SelectItem>
-                                      <SelectItem value="medium">보통</SelectItem>
-                                      <SelectItem value="high">높음</SelectItem>
-                                      <SelectItem value="critical">매우 높음</SelectItem>
-                                    </SelectContent>
-                                  </Select>
-                                </div>
-                              </div>
-                            </div>
-                            <div>
-                              <p className="text-sm text-gray-600 mb-2">주요 내용</p>
-                              <p className="text-sm text-gray-800 leading-relaxed">
-                                {rec.highlights.map((h, idx) => (
-                                  <span key={idx}>
-                                    • {h}
-                                    <br/>
-                                  </span>
-                                ))}
-                              </p>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </TabsContent>
-
-                  <TabsContent value="characteristics" className="mt-6">
-                    <div className="bg-white rounded-2xl p-6 border border-gray-200">
-                      {(() => {
-                        const ch = getCharacteristicByCustomerId(selectedCustomer.id)
-                        if (!ch) {
-                          return <div className="text-sm text-gray-500">등록된 특성 정보가 없습니다.</div>
-                        }
-                        return (
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div className="space-y-4">
-                              <div className="bg-gray-50 rounded-xl p-5">
-                                <h4 className="font-semibold text-gray-900 mb-3">운영 패턴</h4>
-                                <div className="space-y-3">
-                                  <div>
-                                    <p className="text-sm text-gray-600 mb-1">운영 시간</p>
-                                    <p className="text-sm font-medium text-gray-900">{ch.operation.hours}</p>
-                                  </div>
-                                  <div>
-                                    <p className="text-sm text-gray-600 mb-1">피크 시간대</p>
-                                    <p className="text-sm font-medium text-gray-900">{ch.operation.peak_hours}</p>
-                                  </div>
-                                  <div>
-                                    <p className="text-sm text-gray-600 mb-1">휴무일</p>
-                                    <p className="text-sm font-medium text-gray-900">{ch.operation.holidays}</p>
-                                  </div>
-                                </div>
-                              </div>
-                              
-                              <div className="bg-gray-50 rounded-xl p-5">
-                                <h4 className="font-semibold text-gray-900 mb-3">업종 특성</h4>
-                                <div className="space-y-2">
-                                  {ch.business_traits.map((trait, idx) => (
-                                    <div key={idx} className="flex items-center gap-2">
-                                      <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                                      <p className="text-sm text-gray-800">{trait}</p>
-                                    </div>
-                                  ))}
-                                </div>
-                              </div>
-                            </div>
-                            
-                            <div className="space-y-4">
-                              <div className="bg-gray-50 rounded-xl p-5">
-                                <h4 className="font-semibold text-gray-900 mb-3">관리 요점</h4>
-                                <div className="space-y-3">
-                                  <div>
-                                    <p className="text-sm text-gray-600 mb-1">결제 이력</p>
-                                    <div className={`flex items-center gap-2`}>
-                                      <CheckCircle className={`h-4 w-4 ${ch.management_points.payment_history === 'good' ? 'text-green-500' : ch.management_points.payment_history === 'average' ? 'text-yellow-500' : 'text-red-500'}`} />
-                                      <p className={`text-sm font-medium ${ch.management_points.payment_history === 'good' ? 'text-green-800' : ch.management_points.payment_history === 'average' ? 'text-yellow-800' : 'text-red-800'}`}>
-                                        {ch.management_points.payment_history === 'good' ? '양호 (정시 결제)' : ch.management_points.payment_history === 'average' ? '보통' : '지연' }
-                                      </p>
-                                    </div>
-                                  </div>
-                                  <div>
-                                    <p className="text-sm text-gray-600 mb-1">소통 선호도</p>
-                                    <p className="text-sm font-medium text-gray-900">{ch.management_points.communication_preference}</p>
-                                  </div>
-                                  <div>
-                                    <p className="text-sm text-gray-600 mb-1">특이사항</p>
-                                    <p className="text-sm font-medium text-gray-900">{ch.management_points.special_notes}</p>
-                                  </div>
-                                </div>
-                              </div>
-                              
-                              <div className="bg-gray-50 rounded-xl p-5">
-                                <h4 className="font-semibold text-gray-900 mb-3">서비스 만족도</h4>
-                                <div className="space-y-3">
-                                  <div className="flex items-center justify-between">
-                                    <span className="text-sm text-gray-600">공급 안정성</span>
-                                    <div className="flex items-center gap-1">
-                                      {[...Array(5)].map((_, i) => (
-                                        <div key={i} className={`w-3 h-3 rounded-full ${i < Math.round(ch.satisfaction_scores.supply_stability) ? 'bg-yellow-400' : 'bg-gray-200'}`}></div>
-                                      ))}
-                                      <span className="text-sm font-medium text-gray-900 ml-2">{ch.satisfaction_scores.supply_stability.toFixed(1)}</span>
-                                    </div>
-                                  </div>
-                                  <div className="flex items-center justify-between">
-                                    <span className="text-sm text-gray-600">서비스 품질</span>
-                                    <div className="flex items-center gap-1">
-                                      {[...Array(5)].map((_, i) => (
-                                        <div key={i} className={`w-3 h-3 rounded-full ${i < Math.round(ch.satisfaction_scores.service_quality) ? 'bg-yellow-400' : 'bg-gray-200'}`}></div>
-                                      ))}
-                                      <span className="text-sm font-medium text-gray-900 ml-2">{ch.satisfaction_scores.service_quality.toFixed(1)}</span>
-                                    </div>
-                                  </div>
-                                  <div className="flex items-center justify-between">
-                                    <span className="text-sm text-gray-600">고객 응대</span>
-                                    <div className="flex items-center gap-1">
-                                      {[...Array(5)].map((_, i) => (
-                                        <div key={i} className={`w-3 h-3 rounded-full ${i < Math.round(ch.satisfaction_scores.customer_support) ? 'bg-yellow-400' : 'bg-gray-200'}`}></div>
-                                      ))}
-                                      <span className="text-sm font-medium text-gray-900 ml-2">{ch.satisfaction_scores.customer_support.toFixed(1)}</span>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        )
-                      })()}
-                    </div>
-                  </TabsContent>
-
-                  <TabsContent value="issues" className="mt-6">
-                    <div className="bg-white rounded-2xl p-6 border border-gray-200">
-                      <div className="space-y-4">
-                        {getIssuesByCustomerId(selectedCustomer.id).map((issue) => (
-                          <div key={issue.id} className="bg-gray-50 rounded-xl p-5">
-                            <div className="flex items-center justify-between mb-3">
-                              <div className="flex items-center gap-3">
-                                <h4 className="font-semibold text-gray-900">{issue.title}</h4>
-                                {issue.status === 'in_review' && <Badge className="bg-blue-50 text-blue-700 border-blue-200">검토중</Badge>}
-                                {issue.status === 'open' && <Badge className="bg-yellow-50 text-yellow-700 border-yellow-200">진행예정</Badge>}
-                                {issue.status === 'resolved' && <Badge className="bg-green-50 text-green-700 border-green-200">해결완료</Badge>}
-                              </div>
-                              <span className="text-sm text-gray-500">{issue.date.replaceAll('-', '.')}</span>
-                            </div>
-                            <div className="mb-4">
-                              <p className="text-sm text-gray-600 mb-2">내용</p>
-                              <p className="text-sm text-gray-800 leading-relaxed">{issue.description}</p>
-                            </div>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                              {issue.owner_name && (
-                                <div>
-                                  <p className="text-sm text-gray-600 mb-1">담당자</p>
-                                  <p className="text-sm font-medium text-gray-900">{issue.owner_name}</p>
-                                </div>
-                              )}
-                              {issue.expected_resolution_date && (
-                                <div>
-                                  <p className="text-sm text-gray-600 mb-1">예상 해결일</p>
-                                  <p className="text-sm font-medium text-gray-900">{issue.expected_resolution_date.replaceAll('-', '.')}</p>
-                                </div>
-                              )}
-                              {issue.resolution && (
-                                <div>
-                                  <p className="text-sm text-gray-600 mb-1">해결 방법</p>
-                                  <p className="text-sm font-medium text-gray-900">{issue.resolution}</p>
-                                </div>
-                              )}
-                              {issue.resolved_date && (
-                                <div>
-                                  <p className="text-sm text-gray-600 mb-1">해결일</p>
-                                  <p className="text-sm font-medium text-gray-900">{issue.resolved_date.replaceAll('-', '.')}</p>
-                                </div>
-                              )}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </TabsContent>
-                </Tabs>
-              </div>
+              <RecordsManager 
+                customerId={selectedCustomer.id}
+                interviewList={interviewList}
+                characteristic={characteristic}
+                issuesList={issuesList}
+                onRefresh={async () => {
+                  const [interviews, ch, issues] = await Promise.all([
+                    fetchInterviewRecordsByCustomerId(selectedCustomer.id),
+                    fetchCharacteristicByCustomerId(selectedCustomer.id),
+                    fetchIssuesByCustomerId(selectedCustomer.id)
+                  ])
+                  
+                  setInterviewList(interviews)
+                  setCharacteristic(ch || null)
+                  setIssuesList(issues)
+                }}
+              />
             )}
             </div>
           </main>
         </>
       )}
       
-      {/* 플로팅 채팅 버튼 */}
-      <div className="fixed bottom-6 right-6 z-50">
-        <button 
-          onClick={() => setIsChatOpen(true)}
-          className="w-16 h-16 bg-white rounded-full shadow-2xl hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex items-center justify-center group border border-black"
-        >
-          <img 
-            src="/images/chat-icon.png" 
-            alt="채팅 문의" 
-            className="w-12 h-12 group-hover:scale-110 transition-transform duration-200"
-          />
-        </button>
-        <div className="mt-2 text-[10px] sm:text-xs text-gray-800 text-center select-none">AI 에이전트</div>
-      </div>
-
-      {/* 채팅 모달 */}
-      {isChatOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-end justify-end md:items-center md:justify-center animate-in fade-in-0 duration-200" onClick={() => setIsChatOpen(false)}>
-          <div
-            className="bg-white rounded-tl-3xl rounded-tr-3xl sm:rounded-2xl md:rounded-3xl w-full sm:w-96 md:w-[720px] lg:w-[860px] h-[80vh] sm:h-[600px] md:h-[80vh] sm:m-6 md:m-0 flex flex-col animate-in zoom-in-95 md:zoom-in-90 slide-in-from-bottom-8 duration-300"
-            style={{ transform: `translateY(${dragTranslateY}px)` }}
-            onClick={(e) => e.stopPropagation()}
-            onTouchStart={handleModalTouchStart}
-            onTouchMove={handleModalTouchMove}
-            onTouchEnd={handleModalTouchEnd}
+      {/* 플로팅 채팅 버튼: 리스트/메뉴 화면에서만 표시 */}
+      {(currentView === "list" || currentView === "menu") && (
+        <div className="fixed bottom-6 right-6 z-50">
+          <button 
+            onClick={() => setIsChatOpen(true)}
+            className="w-16 h-16 bg-white rounded-full shadow-2xl hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex items-center justify-center group border border-black"
           >
-            {/* 채팅 헤더 */}
-            <div className="p-4 sm:p-6 border-b border-gray-100">
-              <div className="max-w-3xl md:max-w-4xl mx-auto w-full flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <button
-                    onClick={() => {
-                      setIsChatOpen(false)
-                      // 대화 초기화 (선택사항)
-                      // setChatMessages([])
-                      // setConversationId("")
-                    }}
-                    className="p-2 hover:bg-gray-100 rounded-full transition-colors"
-                  >
-                    <ArrowLeft className="h-5 w-5 text-gray-500" />
-                  </button>
-                  <div>
-                    <h3 className="font-semibold text-gray-900 text-lg">
-                      {reportQuery ? reportQuery : '수용가 정보 검색'}
-                    </h3>
-                    {!reportQuery && (
-                      <p className="text-sm text-gray-600">GS포천그린에너지</p>
-                    )}
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => {
-                      setChatMessages([])
-                      setConversationId("")
-                      setReportQuery("")
-                      setReportContent("")
-                    }}
-                    className="p-2 rounded-full hover:bg-gray-100 text-gray-600"
-                    title="초기화"
-                  >
-                    <RotateCcw className="h-5 w-5" />
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* 보고서 영역 */}
-            <div ref={chatScrollRef} className="flex-1 overflow-y-auto p-4 sm:p-6">
-              <div className="max-w-3xl md:max-w-4xl mx-auto w-full">
-              {!reportQuery && reportContent.length === 0 && (
-                <div className="py-12 text-center flex flex-col items-center justify-center">
-                  <div className="flex items-center justify-center mx-auto mb-4">
-                    <img src="/images/chat-icon.png" alt="AI" className="h-20 w-20 drop-shadow-md" />
-                  </div>
-                  <h4 className="font-semibold text-gray-900 text-xl sm:text-2xl mb-5">무엇이든 물어보세요!</h4>
-                  <div className="flex flex-wrap gap-2 justify-center">
-                    <button
-                      onClick={() => sendChatMessage('최근 월간 사용량 요약해줘')}
-                      className="px-3 py-1.5 text-sm rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-gray-700"
-                    >
-                      최근 월간 사용량 요약해줘
-                    </button>
-                    <button
-                      onClick={() => sendChatMessage('미납 위험이 높은 수용가 알려줘')}
-                      className="px-3 py-1.5 text-sm rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-gray-700"
-                    >
-                      미납 위험이 높은 수용가 알려줘
-                    </button>
-                    <button
-                      onClick={() => sendChatMessage('장자/신평 권역별 TOP 5 비교해줘')}
-                      className="px-3 py-1.5 text-sm rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-gray-700"
-                    >
-                      장자/신평 권역별 TOP 5 비교해줘
-                    </button>
-                    <button
-                      onClick={() => sendChatMessage('지난 7일 일간 변동을 분석해줘')}
-                      className="px-3 py-1.5 text-sm rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-gray-700"
-                    >
-                      지난 7일 일간 변동 분석해줘
-                    </button>
-                  </div>
-                </div>
-              )}
-              {/* Query 표시 제거 */}
-              <div className="prose prose-sm sm:prose max-w-none transition-all">
-                <ReactMarkdown
-                  remarkPlugins={[remarkGfm]}
-                  components={{
-                    table: (props) => (
-                      <div className="overflow-x-auto animate-in fade-in-0 duration-200"><table {...props} className="table-auto border-collapse w-full" /></div>
-                    ),
-                    th: (props) => <th {...props} className="border border-gray-300 bg-gray-50 px-2 py-1 text-left" />,
-                    td: (props) => <td {...props} className="border border-gray-200 px-2 py-1 align-top" />,
-                    h1: (props) => <h1 {...props} className="mt-6 mb-3 text-2xl font-semibold tracking-tight" />,
-                    h2: (props) => <h2 {...props} className="mt-6 mb-2 text-xl font-semibold tracking-tight" />,
-                    h3: (props) => <h3 {...props} className="mt-5 mb-2 text-lg font-semibold" />,
-                    p: (props) => <p {...props} className="leading-7 text-gray-800" />,
-                    blockquote: (props) => (
-                      <blockquote {...props} className="border-l-4 border-blue-200 bg-blue-50/40 text-blue-900 px-3 py-2 rounded-r-xl my-3" />
-                    ),
-                    code: (props) => {
-                      const { inline, className, children, ...p } = props as any
-                      return inline ? (
-                        <code className="bg-gray-100 rounded px-1 py-0.5 text-[0.9em]" {...p}>{children}</code>
-                      ) : (
-                        <pre className="bg-gray-900 text-gray-100 rounded-lg p-3 overflow-x-auto shadow-inner"><code className={className} {...p}>{children}</code></pre>
-                      )
-                    },
-                    a: (props) => <a {...props} className="text-blue-600 underline underline-offset-4 hover:text-blue-700 transition-colors" target="_blank" rel="noreferrer" />,
-                    ul: (props) => <ul {...props} className="list-disc pl-5 space-y-1" />,
-                    ol: (props) => <ol {...props} className="list-decimal pl-5 space-y-1" />,
-                  }}
-                >
-                  {reportContent}
-                </ReactMarkdown>
-                {isChatLoading && (
-                  <div className="mt-4 text-sm text-gray-500 flex items-center gap-2">
-                    <span className="inline-flex h-2 w-2 bg-gray-400 rounded-full animate-bounce"></span>
-                    <span className="inline-flex h-2 w-2 bg-gray-400 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></span>
-                    <span className="inline-flex h-2 w-2 bg-gray-400 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></span>
-                    <span>생성 중...</span>
-                  </div>
-                )}
-              </div>
-              </div>
-            </div>
-
-            {/* 채팅 입력 영역 */}
-            <div className="p-4 sm:p-6 border-t border-gray-100">
-              <div className="max-w-3xl md:max-w-4xl mx-auto w-full">
-              <div className="flex gap-3">
-                <button
-                  type="button"
-                  onClick={isChatListening ? stopChatListening : startChatListening}
-                  className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-colors animate-in ${
-                    isChatListening 
-                      ? 'bg-blue-500 text-white hover:bg-blue-600' 
-                      : 'bg-blue-50 text-blue-700 hover:bg-blue-100'
-                  }`}
-                >
-                  {isChatListening ? (
-                    <MicOff className="h-5 w-5" />
-                  ) : (
-                    <Mic className="h-5 w-5 text-gray-600" />
-                  )}
-                </button>
-                <div className="flex-1">
-                  <textarea
-                    value={chatInput}
-                    onChange={(e) => setChatInput(e.target.value)}
-                    onKeyDown={handleChatKeyPress}
-                    onCompositionStart={() => setIsChatComposing(true)}
-                    onCompositionEnd={() => setIsChatComposing(false)}
-                    ref={chatInputRef}
-                    placeholder="메시지를 입력하세요..."
-                    rows={1}
-                    className="w-full resize-none border border-gray-200 rounded-2xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 text-sm placeholder:text-gray-500"
-                    style={{ minHeight: '48px' }}
-                  />
-                </div>
-                <button
-                  onClick={() => sendChatMessage()}
-                  disabled={!chatInput.trim() || isChatLoading}
-                  className="w-12 h-12 bg-blue-500 hover:bg-blue-600 disabled:bg-gray-200 rounded-2xl flex items-center justify-center transition-colors active:scale-95"
-                >
-                  {isChatLoading ? (
-                    <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent"></div>
-                  ) : (
-                    <ArrowUpRight className="h-5 w-5 text-white" />
-                  )}
-                </button>
-              </div>
-              </div>
-              {isChatListening && (
-                <p className="text-sm text-blue-600 mt-2">음성을 듣고 있습니다...</p>
-              )}
-            </div>
-          </div>
+            <img 
+              src="/images/chat-icon.png" 
+              alt="채팅 문의" 
+              className="w-12 h-12 group-hover:scale-110 transition-transform duration-200"
+            />
+          </button>
+          <div className="mt-2 text-[10px] sm:text-xs text-gray-800 text-center select-none">AI 에이전트</div>
         </div>
       )}
+
+      <ChatModal isOpen={isChatOpen} onClose={() => setIsChatOpen(false)} />
     </div>
   )
 }

@@ -15,9 +15,9 @@ type TableName =
   | 'usage_yearly'
   | 'usage_monthly'
   | 'usage_daily'
-  | 'interview_records'
-  | 'customer_characteristics'
-  | 'customer_issues';
+  | 'records_interviews'
+  | 'records_characteristics'
+  | 'records_issues';
 
 function requireEnv(name: string): string {
   const value = process.env[name];
@@ -80,17 +80,17 @@ async function main() {
   await upsertBatch(supabase, 'usage_daily', usageDaily as any[], 'id');
   console.log('usage_daily 업서트 완료');
 
-  // 6) interview_records
-  await upsertBatch(supabase, 'interview_records', interviewRecords as any[], 'id');
-  console.log('interview_records 업서트 완료');
+  // 6) records_interviews
+  await upsertBatch(supabase, 'records_interviews', interviewRecords as any[], 'id');
+  console.log('records_interviews 업서트 완료');
 
-  // 7) customer_characteristics
-  await upsertBatch(supabase, 'customer_characteristics', customerCharacteristics as any[], 'id');
-  console.log('customer_characteristics 업서트 완료');
+  // 7) records_characteristics
+  await upsertBatch(supabase, 'records_characteristics', customerCharacteristics as any[], 'id');
+  console.log('records_characteristics 업서트 완료');
 
-  // 8) customer_issues
-  await upsertBatch(supabase, 'customer_issues', customerIssues as any[], 'id');
-  console.log('customer_issues 업서트 완료');
+  // 8) records_issues
+  await upsertBatch(supabase, 'records_issues', customerIssues as any[], 'id');
+  console.log('records_issues 업서트 완료');
 
   console.log('시드 완료');
 }

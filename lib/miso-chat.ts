@@ -1,7 +1,8 @@
 /**
- * Miso API Chat 연동 서비스
+ * Miso API Chat 연동 서비스 (서버 전용)
  * 
  * Miso API 가이드에 따른 채팅 API 연동 함수들
+ * 보안상 서버 측에서만 실행되어야 함
  */
 
 export interface ChatMessage {
@@ -45,20 +46,30 @@ export interface MisoStreamEvent {
 }
 
 /**
- * Miso API 환경변수 설정
+ * Miso API 환경변수 설정 (서버 전용)
  */
-const MISO_API_ENDPOINT = process.env.NEXT_PUBLIC_MISO_API_ENDPOINT || ''
-const MISO_API_KEY = process.env.NEXT_PUBLIC_MISO_API_KEY || ''
+const MISO_API_ENDPOINT = process.env.MISO_API_ENDPOINT || ''
+const MISO_API_KEY = process.env.MISO_API_KEY || ''
 
 /**
- * Miso API 채팅 스트리밍 요청
+ * Miso API 채팅 스트리밍 요청 (서버 전용)
+ * @param query 사용자 질문
+ * @param conversationId 대화 ID (선택)
+ * @param userId 사용자 ID
  */
 export async function* sendMisoChatStream(
   query: string,
   conversationId?: string,
   userId: string = 'user-001'
 ): AsyncGenerator<MisoStreamEvent, void, unknown> {
+  // 서버 환경에서만 실행 가능
+  if (typeof window !== 'undefined') {
+    throw new Error('이 함수는 서버에서만 실행할 수 있습니다.')
+  }
+  
   if (!MISO_API_ENDPOINT || !MISO_API_KEY) {
+    console.error('MISO_API_ENDPOINT:', MISO_API_ENDPOINT)
+    console.error('MISO_API_KEY:', MISO_API_KEY ? '[설정됨]' : '[누락]')
     throw new Error('Miso API 설정이 필요합니다. 환경변수를 확인해주세요.')
   }
 
@@ -133,14 +144,24 @@ export async function* sendMisoChatStream(
 }
 
 /**
- * Miso API 채팅 요청 (블로킹 모드)
+ * Miso API 채팅 요청 (블로킹 모드, 서버 전용)
+ * @param query 사용자 질문
+ * @param conversationId 대화 ID (선택)
+ * @param userId 사용자 ID
  */
 export async function sendMisoChat(
   query: string,
   conversationId?: string,
   userId: string = 'user-001'
 ): Promise<MisoChatResponse> {
+  // 서버 환경에서만 실행 가능
+  if (typeof window !== 'undefined') {
+    throw new Error('이 함수는 서버에서만 실행할 수 있습니다.')
+  }
+  
   if (!MISO_API_ENDPOINT || !MISO_API_KEY) {
+    console.error('MISO_API_ENDPOINT:', MISO_API_ENDPOINT)
+    console.error('MISO_API_KEY:', MISO_API_KEY ? '[설정됨]' : '[누락]')
     throw new Error('Miso API 설정이 필요합니다. 환경변수를 확인해주세요.')
   }
 
@@ -177,12 +198,18 @@ export async function sendMisoChat(
 }
 
 /**
- * 대화 목록 가져오기
+ * 대화 목록 가져오기 (서버 전용)
+ * @param userId 사용자 ID
+ * @param limit 조회할 대화 수
  */
 export async function getMisoConversations(
   userId: string = 'user-001',
   limit: number = 20
 ) {
+  if (typeof window !== 'undefined') {
+    throw new Error('이 함수는 서버에서만 실행할 수 있습니다.')
+  }
+  
   if (!MISO_API_ENDPOINT || !MISO_API_KEY) {
     throw new Error('Miso API 설정이 필요합니다.')
   }
@@ -209,12 +236,18 @@ export async function getMisoConversations(
 }
 
 /**
- * 대화 삭제
+ * 대화 삭제 (서버 전용)
+ * @param conversationId 삭제할 대화 ID
+ * @param userId 사용자 ID
  */
 export async function deleteMisoConversation(
   conversationId: string,
   userId: string = 'user-001'
 ) {
+  if (typeof window !== 'undefined') {
+    throw new Error('이 함수는 서버에서만 실행할 수 있습니다.')
+  }
+  
   if (!MISO_API_ENDPOINT || !MISO_API_KEY) {
     throw new Error('Miso API 설정이 필요합니다.')
   }
@@ -244,12 +277,18 @@ export async function deleteMisoConversation(
 }
 
 /**
- * 파일 업로드 (이미지)
+ * 파일 업로드 (이미지, 서버 전용)
+ * @param file 업로드할 파일
+ * @param userId 사용자 ID
  */
 export async function uploadMisoFile(
   file: File,
   userId: string = 'user-001'
 ) {
+  if (typeof window !== 'undefined') {
+    throw new Error('이 함수는 서버에서만 실행할 수 있습니다.')
+  }
+  
   if (!MISO_API_ENDPOINT || !MISO_API_KEY) {
     throw new Error('Miso API 설정이 필요합니다.')
   }

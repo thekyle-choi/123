@@ -73,12 +73,13 @@ The application includes an AI chatbot powered by Miso API for customer inquiry 
 
 1. Create a `.env.local` file in the project root:
 ```bash
-# Miso API Configuration
-NEXT_PUBLIC_MISO_API_ENDPOINT=https://your-miso-endpoint.com/ext/v1
-NEXT_PUBLIC_MISO_API_KEY=your_miso_api_key_here
+# Miso API Configuration (Server-only for security)
+MISO_API_ENDPOINT=https://api.holdings.miso.gs/ext/v1
+MISO_API_KEY=your_miso_api_key_here
 ```
 
 2. Replace the values with your actual Miso API endpoint and key.
+3. **Important**: Environment variables are now server-only (no NEXT_PUBLIC_ prefix) for security reasons.
 
 ### Features
 - **Floating Chat Button**: Located in the bottom-right corner of the application
@@ -89,7 +90,9 @@ NEXT_PUBLIC_MISO_API_KEY=your_miso_api_key_here
 
 ### Implementation Details
 - **API Route**: `/api/chat` handles Miso API integration with streaming support
-- **Service Layer**: `lib/miso-chat.ts` provides typed API functions
+- **Service Layer**: `lib/miso-chat.ts` provides server-only typed API functions
+- **Security**: All Miso API calls are made server-side to protect API keys
+- **Client-Server Communication**: Client calls `/api/chat` endpoint, which then calls Miso API
 - **UI Components**: Integrated into the main dashboard with modal-based interface
 - **Error Handling**: Graceful fallbacks for API failures
 

@@ -1,14 +1,24 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { TrendingUp, AlertTriangle, CheckCircle, Droplet, Zap } from "lucide-react"
 import { Customer, DashboardStats as StatsType } from "@/lib/types"
-import { getDailyStats } from "@/lib/data"
+import { fetchDailyStatsLight } from "@/lib/data"
+import { useEffect, useState } from "react"
 
 interface DashboardStatsProps {
   customers: Customer[]
 }
 
 export function DashboardStats({ customers }: DashboardStatsProps) {
-  const stats = getDailyStats('2025-08-24') // 최신 데이터 날짜
+  const [stats, setStats] = useState<StatsType>({ totalCustomers: 0, activeCustomers: 0, totalDailyUsage: 0, totalMonthlyUsage: 0, averageDailyUsage: 0 })
+  useEffect(() => {
+    let cancelled = false
+    ;(async () => {
+      const today = new Date().toISOString().slice(0,10)
+      const result = await fetchDailyStatsLight(today)
+      if (!cancelled) setStats(result)
+    })()
+    return () => { cancelled = true }
+  }, [])
   
   const highPressureCount = customers.filter(c => c.steam_type === 'high').length
   const lowPressureCount = customers.filter(c => c.steam_type === 'low').length
