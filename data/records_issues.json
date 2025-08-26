@@ -1,0 +1,39 @@
+[
+  {
+    "id": "is_20250115_cust_001_01",
+    "customer_id": "cust_001",
+    "title": "결제 방식 개선 요청",
+    "status": "in_review",
+    "date": "2025-01-15",
+    "description": "자동이체 시스템 도입을 통한 결제 프로세스 간소화 요청. 현재 수기 결제로 인한 업무 부담 호소.",
+    "owner_name": "김영수 부장",
+    "expected_resolution_date": "2025-02-28",
+    "created_at": "2025-01-15T00:00:00.000Z",
+    "updated_at": "2025-01-15T00:00:00.000Z"
+  },
+  {
+    "id": "is_20241210_cust_001_01",
+    "customer_id": "cust_001",
+    "title": "사용량 급증 문의",
+    "status": "resolved",
+    "date": "2024-12-10",
+    "description": "11월 사용량이 평소보다 20% 증가한 원인에 대한 문의. 설비 점검 및 데이터 분석을 통해 원인 파악.",
+    "resolution": "생산량 증가로 인한 정상적인 사용량 증가 확인",
+    "resolved_date": "2024-12-15",
+    "created_at": "2024-12-10T00:00:00.000Z",
+    "updated_at": "2024-12-15T00:00:00.000Z"
+  },
+  {
+    "id": "is_20241125_cust_001_01",
+    "customer_id": "cust_001",
+    "title": "정기 점검 일정 조정",
+    "status": "resolved",
+    "date": "2024-11-25",
+    "description": "생산 일정상 기존 점검 일정 변경 요청. 대체 일정으로 조정하여 생산에 차질 없도록 협조.",
+    "resolution": "12월 2일 → 12월 9일로 변경",
+    "resolved_date": "2024-12-09",
+    "created_at": "2024-11-25T00:00:00.000Z",
+    "updated_at": "2024-12-09T00:00:00.000Z"
+  }
+]
+

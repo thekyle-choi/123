@@ -4,42 +4,50 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Updated color tokens to match financial dashboard design brief */
+  /* Toss-inspired color palette */
   --background: #ffffff;
-  --foreground: #4b5563;
-  --card: #f9fafb;
-  --card-foreground: #4b5563;
+  --foreground: #191F28;
+  --card: #ffffff;
+  --card-foreground: #191F28;
   --popover: #ffffff;
-  --popover-foreground: #4b5563;
-  --primary: #0891b2;
+  --popover-foreground: #191F28;
+  --primary: #0064FF;
   --primary-foreground: #ffffff;
-  --secondary: #d97706;
-  --secondary-foreground: #ffffff;
-  --muted: #f9fafb;
-  --muted-foreground: #4b5563;
-  --accent: #d97706;
+  --secondary: #F2F4F6;
+  --secondary-foreground: #191F28;
+  --muted: #F9FAFB;
+  --muted-foreground: #6B7684;
+  --accent: #0064FF;
   --accent-foreground: #ffffff;
-  --destructive: #dc2626;
+  --destructive: #F04452;
   --destructive-foreground: #ffffff;
-  --border: #e5e7eb;
-  --input: #f9fafb;
-  --ring: #0891b2;
-  --chart-1: #60a5fa;
-  --chart-2: #34d399;
-  --chart-3: #fbbf24;
-  --chart-4: #f87171;
-  --chart-5: #a78bfa;
-  --radius: 0.5rem;
-  --sidebar: #f9fafb;
-  --sidebar-foreground: #4b5563;
-  --sidebar-primary: #0891b2;
+  --border: #E5E8EB;
+  --input: #F9FAFB;
+  --ring: #0064FF;
+  --chart-1: #0064FF;
+  --chart-2: #00D632;
+  --chart-3: #FFB800;
+  --chart-4: #F04452;
+  --chart-5: #8B5CF6;
+  --radius: 1rem;
+  --sidebar: #F9FAFB;
+  --sidebar-foreground: #191F28;
+  --sidebar-primary: #0064FF;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #d97706;
+  --sidebar-accent: #0064FF;
   --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #e5e7eb;
-  --sidebar-ring: #0891b2;
-  --font-inter: "Inter", sans-serif;
-  --font-montserrat: "Montserrat", sans-serif;
+  --sidebar-border: #E5E8EB;
+  --sidebar-ring: #0064FF;
+  --toss-gray-50: #F9FAFB;
+  --toss-gray-100: #F2F4F6;
+  --toss-gray-200: #E5E8EB;
+  --toss-gray-300: #D1D6DB;
+  --toss-gray-400: #B0B8C1;
+  --toss-gray-500: #8B95A1;
+  --toss-gray-600: #6B7684;
+  --toss-gray-700: #4E5968;
+  --toss-gray-800: #333D4B;
+  --toss-gray-900: #191F28;
 }
 
 .dark {
@@ -116,8 +124,63 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --font-sans: var(--font-inter);
-  --font-heading: var(--font-montserrat);
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+  --font-heading: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+}
+
+/* Toss-style font system */
+.font-pretendard {
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+}
+
+/* Simple animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fade-in 0.15s ease-out;
+}
+
+.slide-up {
+  animation: slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Fast transitions */
+* {
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+/* Toss-style shadows */
+.toss-shadow-sm {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.toss-shadow {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.toss-shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.toss-shadow-xl {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 
 @layer base {

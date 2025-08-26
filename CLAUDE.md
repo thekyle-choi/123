@@ -52,8 +52,9 @@ pnpm lint
 1. **Customer Management**: List view with search, filtering by company name, representative, or code
 2. **Customer Details**: Financial metrics, credit ratings, and business information
 3. **Supply Monitoring**: Real-time steam supply/usage data with hourly and weekly charts
-4. **Responsive Design**: Mobile-first approach with responsive layouts
-5. **Data Fetching**: CSV data loaded from Vercel Blob Storage
+4. **AI Chat Assistant**: Miso API integrated chatbot for customer inquiry assistance
+5. **Responsive Design**: Mobile-first approach with responsive layouts
+6. **Data Fetching**: CSV data loaded from Vercel Blob Storage
 
 ### Data Model
 The application works with Korean customer data including:
@@ -64,3 +65,39 @@ The application works with Korean customer data including:
 
 ### UI Components
 All UI components are built on Radix UI primitives and styled with Tailwind CSS. Components follow a consistent pattern using class-variance-authority for variant management and are located in `/components/ui/`.
+
+## Miso API Chat Integration
+
+### Setup
+The application includes an AI chatbot powered by Miso API for customer inquiry assistance. To enable this feature, you need to configure environment variables:
+
+1. Create a `.env.local` file in the project root:
+```bash
+# Miso API Configuration
+NEXT_PUBLIC_MISO_API_ENDPOINT=https://your-miso-endpoint.com/ext/v1
+NEXT_PUBLIC_MISO_API_KEY=your_miso_api_key_here
+```
+
+2. Replace the values with your actual Miso API endpoint and key.
+
+### Features
+- **Floating Chat Button**: Located in the bottom-right corner of the application
+- **Streaming Responses**: Real-time message streaming using Server-Sent Events (SSE)
+- **Conversation Management**: Maintains conversation context with conversation IDs
+- **Voice Input**: Speech-to-text support for Korean language
+- **Mobile Responsive**: Optimized chat modal for both desktop and mobile devices
+
+### Implementation Details
+- **API Route**: `/api/chat` handles Miso API integration with streaming support
+- **Service Layer**: `lib/miso-chat.ts` provides typed API functions
+- **UI Components**: Integrated into the main dashboard with modal-based interface
+- **Error Handling**: Graceful fallbacks for API failures
+
+### Usage
+Users can click the floating chat button to open the chat modal and ask questions about:
+- Customer information lookup
+- Usage statistics queries
+- General system assistance
+- Korean language support
+
+The chatbot responds in real-time with streaming messages and maintains conversation context across multiple exchanges.

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ch_cust_001",
+    "customer_id": "cust_001",
+    "operation": {
+      "hours": "주간 운영 (08:00~18:00)",
+      "peak_hours": "10:00~16:00",
+      "holidays": "주말, 공휴일"
+    },
+    "business_traits": [
+      "염색 전문 업체",
+      "지속적이고 안정적인 증기 수요",
+      "계절별 사용량 변동 미미"
+    ],
+    "management_points": {
+      "payment_history": "good",
+      "communication_preference": "이메일, 전화 병행",
+      "special_notes": "환경 규제 준수에 민감"
+    },
+    "satisfaction_scores": {
+      "supply_stability": 5,
+      "service_quality": 4.5,
+      "customer_support": 5
+    },
+    "created_at": "2025-01-15T00:00:00.000Z",
+    "updated_at": "2025-01-15T00:00:00.000Z"
+  }
+]
+

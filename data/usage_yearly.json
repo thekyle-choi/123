@@ -1,0 +1,490 @@
+[
+  {
+    "id": "yearly_cust_001_2023",
+    "customer_id": "cust_001",
+    "year": 2023,
+    "usage_amount": 140.5,
+    "created_at": "2025-08-26T14:21:31.272680",
+    "updated_at": "2025-08-26T14:21:31.272680"
+  },
+  {
+    "id": "yearly_cust_001_2024",
+    "customer_id": "cust_001",
+    "year": 2024,
+    "usage_amount": 547.01,
+    "created_at": "2025-08-26T14:21:31.272685",
+    "updated_at": "2025-08-26T14:21:31.272685"
+  },
+  {
+    "id": "yearly_cust_002_2023",
+    "customer_id": "cust_002",
+    "year": 2023,
+    "usage_amount": 834.11,
+    "created_at": "2025-08-26T14:21:31.272774",
+    "updated_at": "2025-08-26T14:21:31.272774"
+  },
+  {
+    "id": "yearly_cust_002_2024",
+    "customer_id": "cust_002",
+    "year": 2024,
+    "usage_amount": 715.53,
+    "created_at": "2025-08-26T14:21:31.272777",
+    "updated_at": "2025-08-26T14:21:31.272778"
+  },
+  {
+    "id": "yearly_cust_003_2023",
+    "customer_id": "cust_003",
+    "year": 2023,
+    "usage_amount": 734.68,
+    "created_at": "2025-08-26T14:21:31.272861",
+    "updated_at": "2025-08-26T14:21:31.272862"
+  },
+  {
+    "id": "yearly_cust_003_2024",
+    "customer_id": "cust_003",
+    "year": 2024,
+    "usage_amount": 829.69,
+    "created_at": "2025-08-26T14:21:31.272865",
+    "updated_at": "2025-08-26T14:21:31.272865"
+  },
+  {
+    "id": "yearly_cust_004_2023",
+    "customer_id": "cust_004",
+    "year": 2023,
+    "usage_amount": 1268.26,
+    "created_at": "2025-08-26T14:21:31.272940",
+    "updated_at": "2025-08-26T14:21:31.272941"
+  },
+  {
+    "id": "yearly_cust_004_2024",
+    "customer_id": "cust_004",
+    "year": 2024,
+    "usage_amount": 1033.71,
+    "created_at": "2025-08-26T14:21:31.272944",
+    "updated_at": "2025-08-26T14:21:31.272944"
+  },
+  {
+    "id": "yearly_cust_005_2023",
+    "customer_id": "cust_005",
+    "year": 2023,
+    "usage_amount": 1624.76,
+    "created_at": "2025-08-26T14:21:31.273017",
+    "updated_at": "2025-08-26T14:21:31.273017"
+  },
+  {
+    "id": "yearly_cust_005_2024",
+    "customer_id": "cust_005",
+    "year": 2024,
+    "usage_amount": 1572.01,
+    "created_at": "2025-08-26T14:21:31.273020",
+    "updated_at": "2025-08-26T14:21:31.273020"
+  },
+  {
+    "id": "yearly_cust_006_2023",
+    "customer_id": "cust_006",
+    "year": 2023,
+    "usage_amount": 3518.84,
+    "created_at": "2025-08-26T14:21:31.273090",
+    "updated_at": "2025-08-26T14:21:31.273091"
+  },
+  {
+    "id": "yearly_cust_006_2024",
+    "customer_id": "cust_006",
+    "year": 2024,
+    "usage_amount": 2770.09,
+    "created_at": "2025-08-26T14:21:31.273093",
+    "updated_at": "2025-08-26T14:21:31.273094"
+  },
+  {
+    "id": "yearly_cust_007_2023",
+    "customer_id": "cust_007",
+    "year": 2023,
+    "usage_amount": 223.36,
+    "created_at": "2025-08-26T14:21:31.273164",
+    "updated_at": "2025-08-26T14:21:31.273165"
+  },
+  {
+    "id": "yearly_cust_007_2024",
+    "customer_id": "cust_007",
+    "year": 2024,
+    "usage_amount": 181.49,
+    "created_at": "2025-08-26T14:21:31.273167",
+    "updated_at": "2025-08-26T14:21:31.273168"
+  },
+  {
+    "id": "yearly_cust_008_2023",
+    "customer_id": "cust_008",
+    "year": 2023,
+    "usage_amount": 229.09,
+    "created_at": "2025-08-26T14:21:31.273248",
+    "updated_at": "2025-08-26T14:21:31.273249"
+  },
+  {
+    "id": "yearly_cust_008_2024",
+    "customer_id": "cust_008",
+    "year": 2024,
+    "usage_amount": 239.34,
+    "created_at": "2025-08-26T14:21:31.273252",
+    "updated_at": "2025-08-26T14:21:31.273253"
+  },
+  {
+    "id": "yearly_cust_009_2023",
+    "customer_id": "cust_009",
+    "year": 2023,
+    "usage_amount": 1054.74,
+    "created_at": "2025-08-26T14:21:31.273329",
+    "updated_at": "2025-08-26T14:21:31.273329"
+  },
+  {
+    "id": "yearly_cust_009_2024",
+    "customer_id": "cust_009",
+    "year": 2024,
+    "usage_amount": 1077.75,
+    "created_at": "2025-08-26T14:21:31.273332",
+    "updated_at": "2025-08-26T14:21:31.273333"
+  },
+  {
+    "id": "yearly_cust_010_2023",
+    "customer_id": "cust_010",
+    "year": 2023,
+    "usage_amount": 5902.45,
+    "created_at": "2025-08-26T14:21:31.273410",
+    "updated_at": "2025-08-26T14:21:31.273411"
+  },
+  {
+    "id": "yearly_cust_010_2024",
+    "customer_id": "cust_010",
+    "year": 2024,
+    "usage_amount": 5346.57,
+    "created_at": "2025-08-26T14:21:31.273413",
+    "updated_at": "2025-08-26T14:21:31.273414"
+  },
+  {
+    "id": "yearly_cust_011_2023",
+    "customer_id": "cust_011",
+    "year": 2023,
+    "usage_amount": 13635.41,
+    "created_at": "2025-08-26T14:21:31.273494",
+    "updated_at": "2025-08-26T14:21:31.273495"
+  },
+  {
+    "id": "yearly_cust_011_2024",
+    "customer_id": "cust_011",
+    "year": 2024,
+    "usage_amount": 11949.91,
+    "created_at": "2025-08-26T14:21:31.273498",
+    "updated_at": "2025-08-26T14:21:31.273498"
+  },
+  {
+    "id": "yearly_cust_012_2023",
+    "customer_id": "cust_012",
+    "year": 2023,
+    "usage_amount": 2439.81,
+    "created_at": "2025-08-26T14:21:31.273580",
+    "updated_at": "2025-08-26T14:21:31.273581"
+  },
+  {
+    "id": "yearly_cust_012_2024",
+    "customer_id": "cust_012",
+    "year": 2024,
+    "usage_amount": 2909.87,
+    "created_at": "2025-08-26T14:21:31.273584",
+    "updated_at": "2025-08-26T14:21:31.273584"
+  },
+  {
+    "id": "yearly_cust_013_2023",
+    "customer_id": "cust_013",
+    "year": 2023,
+    "usage_amount": 1219.8,
+    "created_at": "2025-08-26T14:21:31.273664",
+    "updated_at": "2025-08-26T14:21:31.273665"
+  },
+  {
+    "id": "yearly_cust_013_2024",
+    "customer_id": "cust_013",
+    "year": 2024,
+    "usage_amount": 1200.15,
+    "created_at": "2025-08-26T14:21:31.273668",
+    "updated_at": "2025-08-26T14:21:31.273668"
+  },
+  {
+    "id": "yearly_cust_014_2023",
+    "customer_id": "cust_014",
+    "year": 2023,
+    "usage_amount": 4105.94,
+    "created_at": "2025-08-26T14:21:31.273738",
+    "updated_at": "2025-08-26T14:21:31.273738"
+  },
+  {
+    "id": "yearly_cust_014_2024",
+    "customer_id": "cust_014",
+    "year": 2024,
+    "usage_amount": 3867.57,
+    "created_at": "2025-08-26T14:21:31.273741",
+    "updated_at": "2025-08-26T14:21:31.273742"
+  },
+  {
+    "id": "yearly_cust_015_2023",
+    "customer_id": "cust_015",
+    "year": 2023,
+    "usage_amount": 1174.8,
+    "created_at": "2025-08-26T14:21:31.273813",
+    "updated_at": "2025-08-26T14:21:31.273813"
+  },
+  {
+    "id": "yearly_cust_015_2024",
+    "customer_id": "cust_015",
+    "year": 2024,
+    "usage_amount": 1206.01,
+    "created_at": "2025-08-26T14:21:31.273816",
+    "updated_at": "2025-08-26T14:21:31.273816"
+  },
+  {
+    "id": "yearly_cust_016_2023",
+    "customer_id": "cust_016",
+    "year": 2023,
+    "usage_amount": 473.33,
+    "created_at": "2025-08-26T14:21:31.273890",
+    "updated_at": "2025-08-26T14:21:31.273890"
+  },
+  {
+    "id": "yearly_cust_016_2024",
+    "customer_id": "cust_016",
+    "year": 2024,
+    "usage_amount": 475.18,
+    "created_at": "2025-08-26T14:21:31.273893",
+    "updated_at": "2025-08-26T14:21:31.273894"
+  },
+  {
+    "id": "yearly_cust_017_2023",
+    "customer_id": "cust_017",
+    "year": 2023,
+    "usage_amount": 1172.68,
+    "created_at": "2025-08-26T14:21:31.273968",
+    "updated_at": "2025-08-26T14:21:31.273969"
+  },
+  {
+    "id": "yearly_cust_017_2024",
+    "customer_id": "cust_017",
+    "year": 2024,
+    "usage_amount": 1239.9,
+    "created_at": "2025-08-26T14:21:31.273972",
+    "updated_at": "2025-08-26T14:21:31.273972"
+  },
+  {
+    "id": "yearly_cust_018_2023",
+    "customer_id": "cust_018",
+    "year": 2023,
+    "usage_amount": 14911.7,
+    "created_at": "2025-08-26T14:21:31.274049",
+    "updated_at": "2025-08-26T14:21:31.274049"
+  },
+  {
+    "id": "yearly_cust_018_2024",
+    "customer_id": "cust_018",
+    "year": 2024,
+    "usage_amount": 13584.52,
+    "created_at": "2025-08-26T14:21:31.274052",
+    "updated_at": "2025-08-26T14:21:31.274053"
+  },
+  {
+    "id": "yearly_cust_019_2023",
+    "customer_id": "cust_019",
+    "year": 2023,
+    "usage_amount": 13607.03,
+    "created_at": "2025-08-26T14:21:31.274131",
+    "updated_at": "2025-08-26T14:21:31.274132"
+  },
+  {
+    "id": "yearly_cust_019_2024",
+    "customer_id": "cust_019",
+    "year": 2024,
+    "usage_amount": 14924.68,
+    "created_at": "2025-08-26T14:21:31.274134",
+    "updated_at": "2025-08-26T14:21:31.274135"
+  },
+  {
+    "id": "yearly_cust_020_2023",
+    "customer_id": "cust_020",
+    "year": 2023,
+    "usage_amount": 10223.54,
+    "created_at": "2025-08-26T14:21:31.274205",
+    "updated_at": "2025-08-26T14:21:31.274206"
+  },
+  {
+    "id": "yearly_cust_020_2024",
+    "customer_id": "cust_020",
+    "year": 2024,
+    "usage_amount": 9362.96,
+    "created_at": "2025-08-26T14:21:31.274208",
+    "updated_at": "2025-08-26T14:21:31.274209"
+  },
+  {
+    "id": "yearly_cust_021_2023",
+    "customer_id": "cust_021",
+    "year": 2023,
+    "usage_amount": 17361.74,
+    "created_at": "2025-08-26T14:21:31.274284",
+    "updated_at": "2025-08-26T14:21:31.274284"
+  },
+  {
+    "id": "yearly_cust_021_2024",
+    "customer_id": "cust_021",
+    "year": 2024,
+    "usage_amount": 20080.25,
+    "created_at": "2025-08-26T14:21:31.274287",
+    "updated_at": "2025-08-26T14:21:31.274288"
+  },
+  {
+    "id": "yearly_cust_022_2024",
+    "customer_id": "cust_022",
+    "year": 2024,
+    "usage_amount": 4770.71,
+    "created_at": "2025-08-26T14:21:31.274369",
+    "updated_at": "2025-08-26T14:21:31.274370"
+  },
+  {
+    "id": "yearly_cust_023_2023",
+    "customer_id": "cust_023",
+    "year": 2023,
+    "usage_amount": 8436.55,
+    "created_at": "2025-08-26T14:21:31.274447",
+    "updated_at": "2025-08-26T14:21:31.274447"
+  },
+  {
+    "id": "yearly_cust_023_2024",
+    "customer_id": "cust_023",
+    "year": 2024,
+    "usage_amount": 6287.57,
+    "created_at": "2025-08-26T14:21:31.274450",
+    "updated_at": "2025-08-26T14:21:31.274451"
+  },
+  {
+    "id": "yearly_cust_024_2023",
+    "customer_id": "cust_024",
+    "year": 2023,
+    "usage_amount": 778.31,
+    "created_at": "2025-08-26T14:21:31.274528",
+    "updated_at": "2025-08-26T14:21:31.274529"
+  },
+  {
+    "id": "yearly_cust_024_2024",
+    "customer_id": "cust_024",
+    "year": 2024,
+    "usage_amount": 3727.68,
+    "created_at": "2025-08-26T14:21:31.274532",
+    "updated_at": "2025-08-26T14:21:31.274532"
+  },
+  {
+    "id": "yearly_cust_025_2023",
+    "customer_id": "cust_025",
+    "year": 2023,
+    "usage_amount": 23731.91,
+    "created_at": "2025-08-26T14:21:31.274616",
+    "updated_at": "2025-08-26T14:21:31.274617"
+  },
+  {
+    "id": "yearly_cust_025_2024",
+    "customer_id": "cust_025",
+    "year": 2024,
+    "usage_amount": 20282.7,
+    "created_at": "2025-08-26T14:21:31.274619",
+    "updated_at": "2025-08-26T14:21:31.274620"
+  },
+  {
+    "id": "yearly_cust_026_2023",
+    "customer_id": "cust_026",
+    "year": 2023,
+    "usage_amount": 382.45,
+    "created_at": "2025-08-26T14:21:31.274691",
+    "updated_at": "2025-08-26T14:21:31.274691"
+  },
+  {
+    "id": "yearly_cust_027_2023",
+    "customer_id": "cust_027",
+    "year": 2023,
+    "usage_amount": 7064.14,
+    "created_at": "2025-08-26T14:21:31.274756",
+    "updated_at": "2025-08-26T14:21:31.274756"
+  },
+  {
+    "id": "yearly_cust_027_2024",
+    "customer_id": "cust_027",
+    "year": 2024,
+    "usage_amount": 4493.21,
+    "created_at": "2025-08-26T14:21:31.274759",
+    "updated_at": "2025-08-26T14:21:31.274759"
+  },
+  {
+    "id": "yearly_cust_028_2023",
+    "customer_id": "cust_028",
+    "year": 2023,
+    "usage_amount": 966.34,
+    "created_at": "2025-08-26T14:21:31.274843",
+    "updated_at": "2025-08-26T14:21:31.274843"
+  },
+  {
+    "id": "yearly_cust_028_2024",
+    "customer_id": "cust_028",
+    "year": 2024,
+    "usage_amount": 1387.23,
+    "created_at": "2025-08-26T14:21:31.274846",
+    "updated_at": "2025-08-26T14:21:31.274847"
+  },
+  {
+    "id": "yearly_cust_029_2023",
+    "customer_id": "cust_029",
+    "year": 2023,
+    "usage_amount": 4466.17,
+    "created_at": "2025-08-26T14:21:31.274921",
+    "updated_at": "2025-08-26T14:21:31.274922"
+  },
+  {
+    "id": "yearly_cust_029_2024",
+    "customer_id": "cust_029",
+    "year": 2024,
+    "usage_amount": 7299.58,
+    "created_at": "2025-08-26T14:21:31.274925",
+    "updated_at": "2025-08-26T14:21:31.274925"
+  },
+  {
+    "id": "yearly_cust_030_2023",
+    "customer_id": "cust_030",
+    "year": 2023,
+    "usage_amount": 2667.29,
+    "created_at": "2025-08-26T14:21:31.275000",
+    "updated_at": "2025-08-26T14:21:31.275001"
+  },
+  {
+    "id": "yearly_cust_030_2024",
+    "customer_id": "cust_030",
+    "year": 2024,
+    "usage_amount": 8162.43,
+    "created_at": "2025-08-26T14:21:31.275004",
+    "updated_at": "2025-08-26T14:21:31.275004"
+  },
+  {
+    "id": "yearly_cust_031_2023",
+    "customer_id": "cust_031",
+    "year": 2023,
+    "usage_amount": 2914.64,
+    "created_at": "2025-08-26T14:21:31.275077",
+    "updated_at": "2025-08-26T14:21:31.275078"
+  },
+  {
+    "id": "yearly_cust_031_2024",
+    "customer_id": "cust_031",
+    "year": 2024,
+    "usage_amount": 13421.55,
+    "created_at": "2025-08-26T14:21:31.275081",
+    "updated_at": "2025-08-26T14:21:31.275081"
+  },
+  {
+    "id": "yearly_cust_032_2024",
+    "customer_id": "cust_032",
+    "year": 2024,
+    "usage_amount": 10727.2,
+    "created_at": "2025-08-26T14:21:31.275159",
+    "updated_at": "2025-08-26T14:21:31.275160"
+  }
+]

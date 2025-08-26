@@ -1,0 +1,290 @@
+[
+  {
+    "id": "setting_cust_001",
+    "customer_id": "cust_001",
+    "deposit_amount": 60000000,
+    "deposit_type": " 보증보험 ",
+    "payment_overdue": true,
+    "created_at": "2025-08-26T14:21:31.272673",
+    "updated_at": "2025-08-26T14:21:31.272674"
+  },
+  {
+    "id": "setting_cust_002",
+    "customer_id": "cust_002",
+    "deposit_amount": null,
+    "deposit_type": null,
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.272770",
+    "updated_at": "2025-08-26T14:21:31.272770"
+  },
+  {
+    "id": "setting_cust_003",
+    "customer_id": "cust_003",
+    "deposit_amount": 25000000,
+    "deposit_type": " 보증보험 ",
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.272858",
+    "updated_at": "2025-08-26T14:21:31.272858"
+  },
+  {
+    "id": "setting_cust_004",
+    "customer_id": "cust_004",
+    "deposit_amount": 6000000,
+    "deposit_type": " 현금 ",
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.272937",
+    "updated_at": "2025-08-26T14:21:31.272937"
+  },
+  {
+    "id": "setting_cust_005",
+    "customer_id": "cust_005",
+    "deposit_amount": null,
+    "deposit_type": null,
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.273013",
+    "updated_at": "2025-08-26T14:21:31.273014"
+  },
+  {
+    "id": "setting_cust_006",
+    "customer_id": "cust_006",
+    "deposit_amount": null,
+    "deposit_type": null,
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.273087",
+    "updated_at": "2025-08-26T14:21:31.273087"
+  },
+  {
+    "id": "setting_cust_007",
+    "customer_id": "cust_007",
+    "deposit_amount": null,
+    "deposit_type": null,
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.273161",
+    "updated_at": "2025-08-26T14:21:31.273161"
+  },
+  {
+    "id": "setting_cust_008",
+    "customer_id": "cust_008",
+    "deposit_amount": null,
+    "deposit_type": null,
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.273245",
+    "updated_at": "2025-08-26T14:21:31.273245"
+  },
+  {
+    "id": "setting_cust_009",
+    "customer_id": "cust_009",
+    "deposit_amount": null,
+    "deposit_type": null,
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.273325",
+    "updated_at": "2025-08-26T14:21:31.273325"
+  },
+  {
+    "id": "setting_cust_010",
+    "customer_id": "cust_010",
+    "deposit_amount": 60000000,
+    "deposit_type": " 보증보험 ",
+    "payment_overdue": true,
+    "created_at": "2025-08-26T14:21:31.273406",
+    "updated_at": "2025-08-26T14:21:31.273407"
+  },
+  {
+    "id": "setting_cust_011",
+    "customer_id": "cust_011",
+    "deposit_amount": 300000000,
+    "deposit_type": " 보증보험 ",
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.273491",
+    "updated_at": "2025-08-26T14:21:31.273491"
+  },
+  {
+    "id": "setting_cust_012",
+    "customer_id": "cust_012",
+    "deposit_amount": 37000000,
+    "deposit_type": " 현금 ",
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.273577",
+    "updated_at": "2025-08-26T14:21:31.273577"
+  },
+  {
+    "id": "setting_cust_013",
+    "customer_id": "cust_013",
+    "deposit_amount": null,
+    "deposit_type": null,
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.273661",
+    "updated_at": "2025-08-26T14:21:31.273662"
+  },
+  {
+    "id": "setting_cust_014",
+    "customer_id": "cust_014",
+    "deposit_amount": null,
+    "deposit_type": null,
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.273734",
+    "updated_at": "2025-08-26T14:21:31.273735"
+  },
+  {
+    "id": "setting_cust_015",
+    "customer_id": "cust_015",
+    "deposit_amount": 8500000,
+    "deposit_type": " 보증보험 ",
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.273809",
+    "updated_at": "2025-08-26T14:21:31.273810"
+  },
+  {
+    "id": "setting_cust_016",
+    "customer_id": "cust_016",
+    "deposit_amount": 60000000,
+    "deposit_type": " 현금 ",
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.273886",
+    "updated_at": "2025-08-26T14:21:31.273887"
+  },
+  {
+    "id": "setting_cust_017",
+    "customer_id": "cust_017",
+    "deposit_amount": null,
+    "deposit_type": null,
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.273965",
+    "updated_at": "2025-08-26T14:21:31.273965"
+  },
+  {
+    "id": "setting_cust_018",
+    "customer_id": "cust_018",
+    "deposit_amount": null,
+    "deposit_type": null,
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.274045",
+    "updated_at": "2025-08-26T14:21:31.274046"
+  },
+  {
+    "id": "setting_cust_019",
+    "customer_id": "cust_019",
+    "deposit_amount": 260000000,
+    "deposit_type": " 보증보험 ",
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.274127",
+    "updated_at": "2025-08-26T14:21:31.274128"
+  },
+  {
+    "id": "setting_cust_020",
+    "customer_id": "cust_020",
+    "deposit_amount": null,
+    "deposit_type": null,
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.274202",
+    "updated_at": "2025-08-26T14:21:31.274203"
+  },
+  {
+    "id": "setting_cust_021",
+    "customer_id": "cust_021",
+    "deposit_amount": null,
+    "deposit_type": null,
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.274274",
+    "updated_at": "2025-08-26T14:21:31.274274"
+  },
+  {
+    "id": "setting_cust_022",
+    "customer_id": "cust_022",
+    "deposit_amount": 65000000,
+    "deposit_type": " 현금 ",
+    "payment_overdue": true,
+    "created_at": "2025-08-26T14:21:31.274365",
+    "updated_at": "2025-08-26T14:21:31.274365"
+  },
+  {
+    "id": "setting_cust_023",
+    "customer_id": "cust_023",
+    "deposit_amount": null,
+    "deposit_type": null,
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.274443",
+    "updated_at": "2025-08-26T14:21:31.274444"
+  },
+  {
+    "id": "setting_cust_024",
+    "customer_id": "cust_024",
+    "deposit_amount": 5000000,
+    "deposit_type": " 보증보험 ",
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.274525",
+    "updated_at": "2025-08-26T14:21:31.274525"
+  },
+  {
+    "id": "setting_cust_025",
+    "customer_id": "cust_025",
+    "deposit_amount": null,
+    "deposit_type": null,
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.274612",
+    "updated_at": "2025-08-26T14:21:31.274613"
+  },
+  {
+    "id": "setting_cust_026",
+    "customer_id": "cust_026",
+    "deposit_amount": 150000000,
+    "deposit_type": " 보증보험 ",
+    "payment_overdue": true,
+    "created_at": "2025-08-26T14:21:31.274688",
+    "updated_at": "2025-08-26T14:21:31.274688"
+  },
+  {
+    "id": "setting_cust_027",
+    "customer_id": "cust_027",
+    "deposit_amount": null,
+    "deposit_type": null,
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.274752",
+    "updated_at": "2025-08-26T14:21:31.274753"
+  },
+  {
+    "id": "setting_cust_028",
+    "customer_id": "cust_028",
+    "deposit_amount": 30000000,
+    "deposit_type": " 보증보험 ",
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.274839",
+    "updated_at": "2025-08-26T14:21:31.274840"
+  },
+  {
+    "id": "setting_cust_029",
+    "customer_id": "cust_029",
+    "deposit_amount": null,
+    "deposit_type": null,
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.274918",
+    "updated_at": "2025-08-26T14:21:31.274918"
+  },
+  {
+    "id": "setting_cust_030",
+    "customer_id": "cust_030",
+    "deposit_amount": 120000000,
+    "deposit_type": " 보증보험 ",
+    "payment_overdue": true,
+    "created_at": "2025-08-26T14:21:31.274997",
+    "updated_at": "2025-08-26T14:21:31.274997"
+  },
+  {
+    "id": "setting_cust_031",
+    "customer_id": "cust_031",
+    "deposit_amount": null,
+    "deposit_type": null,
+    "payment_overdue": true,
+    "created_at": "2025-08-26T14:21:31.275073",
+    "updated_at": "2025-08-26T14:21:31.275074"
+  },
+  {
+    "id": "setting_cust_032",
+    "customer_id": "cust_032",
+    "deposit_amount": null,
+    "deposit_type": null,
+    "payment_overdue": false,
+    "created_at": "2025-08-26T14:21:31.275155",
+    "updated_at": "2025-08-26T14:21:31.275155"
+  }
+]

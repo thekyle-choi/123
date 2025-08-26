@@ -1,0 +1,1386 @@
+[
+  {
+    "id": "daily_cust_001_20250818",
+    "customer_id": "cust_001",
+    "usage_date": "2025-08-18",
+    "usage_amount": 0.48,
+    "created_at": "2025-08-26T14:21:31.272714",
+    "updated_at": "2025-08-26T14:21:31.272715"
+  },
+  {
+    "id": "daily_cust_001_20250819",
+    "customer_id": "cust_001",
+    "usage_date": "2025-08-19",
+    "usage_amount": 1.89,
+    "created_at": "2025-08-26T14:21:31.272718",
+    "updated_at": "2025-08-26T14:21:31.272718"
+  },
+  {
+    "id": "daily_cust_001_20250820",
+    "customer_id": "cust_001",
+    "usage_date": "2025-08-20",
+    "usage_amount": 1.05,
+    "created_at": "2025-08-26T14:21:31.272721",
+    "updated_at": "2025-08-26T14:21:31.272722"
+  },
+  {
+    "id": "daily_cust_001_20250821",
+    "customer_id": "cust_001",
+    "usage_date": "2025-08-21",
+    "usage_amount": 1.78,
+    "created_at": "2025-08-26T14:21:31.272725",
+    "updated_at": "2025-08-26T14:21:31.272725"
+  },
+  {
+    "id": "daily_cust_001_20250822",
+    "customer_id": "cust_001",
+    "usage_date": "2025-08-22",
+    "usage_amount": 0.8,
+    "created_at": "2025-08-26T14:21:31.272728",
+    "updated_at": "2025-08-26T14:21:31.272729"
+  },
+  {
+    "id": "daily_cust_002_20250818",
+    "customer_id": "cust_002",
+    "usage_date": "2025-08-18",
+    "usage_amount": 2.13,
+    "created_at": "2025-08-26T14:21:31.272804",
+    "updated_at": "2025-08-26T14:21:31.272805"
+  },
+  {
+    "id": "daily_cust_002_20250819",
+    "customer_id": "cust_002",
+    "usage_date": "2025-08-19",
+    "usage_amount": 2.67,
+    "created_at": "2025-08-26T14:21:31.272808",
+    "updated_at": "2025-08-26T14:21:31.272809"
+  },
+  {
+    "id": "daily_cust_002_20250820",
+    "customer_id": "cust_002",
+    "usage_date": "2025-08-20",
+    "usage_amount": 3.15,
+    "created_at": "2025-08-26T14:21:31.272812",
+    "updated_at": "2025-08-26T14:21:31.272812"
+  },
+  {
+    "id": "daily_cust_002_20250821",
+    "customer_id": "cust_002",
+    "usage_date": "2025-08-21",
+    "usage_amount": 2.74,
+    "created_at": "2025-08-26T14:21:31.272815",
+    "updated_at": "2025-08-26T14:21:31.272816"
+  },
+  {
+    "id": "daily_cust_002_20250822",
+    "customer_id": "cust_002",
+    "usage_date": "2025-08-22",
+    "usage_amount": 2.33,
+    "created_at": "2025-08-26T14:21:31.272818",
+    "updated_at": "2025-08-26T14:21:31.272819"
+  },
+  {
+    "id": "daily_cust_003_20250818",
+    "customer_id": "cust_003",
+    "usage_date": "2025-08-18",
+    "usage_amount": 3.24,
+    "created_at": "2025-08-26T14:21:31.272890",
+    "updated_at": "2025-08-26T14:21:31.272890"
+  },
+  {
+    "id": "daily_cust_003_20250819",
+    "customer_id": "cust_003",
+    "usage_date": "2025-08-19",
+    "usage_amount": 3.14,
+    "created_at": "2025-08-26T14:21:31.272893",
+    "updated_at": "2025-08-26T14:21:31.272894"
+  },
+  {
+    "id": "daily_cust_003_20250820",
+    "customer_id": "cust_003",
+    "usage_date": "2025-08-20",
+    "usage_amount": 3.25,
+    "created_at": "2025-08-26T14:21:31.272896",
+    "updated_at": "2025-08-26T14:21:31.272897"
+  },
+  {
+    "id": "daily_cust_003_20250821",
+    "customer_id": "cust_003",
+    "usage_date": "2025-08-21",
+    "usage_amount": 3.27,
+    "created_at": "2025-08-26T14:21:31.272899",
+    "updated_at": "2025-08-26T14:21:31.272900"
+  },
+  {
+    "id": "daily_cust_003_20250822",
+    "customer_id": "cust_003",
+    "usage_date": "2025-08-22",
+    "usage_amount": 2.74,
+    "created_at": "2025-08-26T14:21:31.272903",
+    "updated_at": "2025-08-26T14:21:31.272903"
+  },
+  {
+    "id": "daily_cust_004_20250818",
+    "customer_id": "cust_004",
+    "usage_date": "2025-08-18",
+    "usage_amount": 3.36,
+    "created_at": "2025-08-26T14:21:31.272969",
+    "updated_at": "2025-08-26T14:21:31.272969"
+  },
+  {
+    "id": "daily_cust_004_20250819",
+    "customer_id": "cust_004",
+    "usage_date": "2025-08-19",
+    "usage_amount": 3.65,
+    "created_at": "2025-08-26T14:21:31.272972",
+    "updated_at": "2025-08-26T14:21:31.272973"
+  },
+  {
+    "id": "daily_cust_004_20250820",
+    "customer_id": "cust_004",
+    "usage_date": "2025-08-20",
+    "usage_amount": 3.26,
+    "created_at": "2025-08-26T14:21:31.272975",
+    "updated_at": "2025-08-26T14:21:31.272976"
+  },
+  {
+    "id": "daily_cust_004_20250821",
+    "customer_id": "cust_004",
+    "usage_date": "2025-08-21",
+    "usage_amount": 3.53,
+    "created_at": "2025-08-26T14:21:31.272978",
+    "updated_at": "2025-08-26T14:21:31.272979"
+  },
+  {
+    "id": "daily_cust_004_20250822",
+    "customer_id": "cust_004",
+    "usage_date": "2025-08-22",
+    "usage_amount": 3.36,
+    "created_at": "2025-08-26T14:21:31.272982",
+    "updated_at": "2025-08-26T14:21:31.272982"
+  },
+  {
+    "id": "daily_cust_005_20250818",
+    "customer_id": "cust_005",
+    "usage_date": "2025-08-18",
+    "usage_amount": 3.08,
+    "created_at": "2025-08-26T14:21:31.273045",
+    "updated_at": "2025-08-26T14:21:31.273045"
+  },
+  {
+    "id": "daily_cust_005_20250819",
+    "customer_id": "cust_005",
+    "usage_date": "2025-08-19",
+    "usage_amount": 3.44,
+    "created_at": "2025-08-26T14:21:31.273048",
+    "updated_at": "2025-08-26T14:21:31.273049"
+  },
+  {
+    "id": "daily_cust_005_20250820",
+    "customer_id": "cust_005",
+    "usage_date": "2025-08-20",
+    "usage_amount": 4.42,
+    "created_at": "2025-08-26T14:21:31.273051",
+    "updated_at": "2025-08-26T14:21:31.273052"
+  },
+  {
+    "id": "daily_cust_005_20250821",
+    "customer_id": "cust_005",
+    "usage_date": "2025-08-21",
+    "usage_amount": 4.7,
+    "created_at": "2025-08-26T14:21:31.273054",
+    "updated_at": "2025-08-26T14:21:31.273055"
+  },
+  {
+    "id": "daily_cust_005_20250822",
+    "customer_id": "cust_005",
+    "usage_date": "2025-08-22",
+    "usage_amount": 3.61,
+    "created_at": "2025-08-26T14:21:31.273057",
+    "updated_at": "2025-08-26T14:21:31.273058"
+  },
+  {
+    "id": "daily_cust_006_20250818",
+    "customer_id": "cust_006",
+    "usage_date": "2025-08-18",
+    "usage_amount": 11.47,
+    "created_at": "2025-08-26T14:21:31.273119",
+    "updated_at": "2025-08-26T14:21:31.273120"
+  },
+  {
+    "id": "daily_cust_006_20250819",
+    "customer_id": "cust_006",
+    "usage_date": "2025-08-19",
+    "usage_amount": 7.41,
+    "created_at": "2025-08-26T14:21:31.273122",
+    "updated_at": "2025-08-26T14:21:31.273123"
+  },
+  {
+    "id": "daily_cust_006_20250820",
+    "customer_id": "cust_006",
+    "usage_date": "2025-08-20",
+    "usage_amount": 9.29,
+    "created_at": "2025-08-26T14:21:31.273126",
+    "updated_at": "2025-08-26T14:21:31.273126"
+  },
+  {
+    "id": "daily_cust_006_20250821",
+    "customer_id": "cust_006",
+    "usage_date": "2025-08-21",
+    "usage_amount": 6.74,
+    "created_at": "2025-08-26T14:21:31.273129",
+    "updated_at": "2025-08-26T14:21:31.273129"
+  },
+  {
+    "id": "daily_cust_006_20250822",
+    "customer_id": "cust_006",
+    "usage_date": "2025-08-22",
+    "usage_amount": 9.1,
+    "created_at": "2025-08-26T14:21:31.273132",
+    "updated_at": "2025-08-26T14:21:31.273132"
+  },
+  {
+    "id": "daily_cust_007_20250818",
+    "customer_id": "cust_007",
+    "usage_date": "2025-08-18",
+    "usage_amount": 1.17,
+    "created_at": "2025-08-26T14:21:31.273195",
+    "updated_at": "2025-08-26T14:21:31.273196"
+  },
+  {
+    "id": "daily_cust_007_20250819",
+    "customer_id": "cust_007",
+    "usage_date": "2025-08-19",
+    "usage_amount": 1.46,
+    "created_at": "2025-08-26T14:21:31.273199",
+    "updated_at": "2025-08-26T14:21:31.273199"
+  },
+  {
+    "id": "daily_cust_007_20250820",
+    "customer_id": "cust_007",
+    "usage_date": "2025-08-20",
+    "usage_amount": 1.03,
+    "created_at": "2025-08-26T14:21:31.273202",
+    "updated_at": "2025-08-26T14:21:31.273203"
+  },
+  {
+    "id": "daily_cust_007_20250821",
+    "customer_id": "cust_007",
+    "usage_date": "2025-08-21",
+    "usage_amount": 0.63,
+    "created_at": "2025-08-26T14:21:31.273206",
+    "updated_at": "2025-08-26T14:21:31.273207"
+  },
+  {
+    "id": "daily_cust_007_20250822",
+    "customer_id": "cust_007",
+    "usage_date": "2025-08-22",
+    "usage_amount": 0.76,
+    "created_at": "2025-08-26T14:21:31.273210",
+    "updated_at": "2025-08-26T14:21:31.273211"
+  },
+  {
+    "id": "daily_cust_007_20250823",
+    "customer_id": "cust_007",
+    "usage_date": "2025-08-23",
+    "usage_amount": 0.01,
+    "created_at": "2025-08-26T14:21:31.273214",
+    "updated_at": "2025-08-26T14:21:31.273214"
+  },
+  {
+    "id": "daily_cust_008_20250818",
+    "customer_id": "cust_008",
+    "usage_date": "2025-08-18",
+    "usage_amount": 1.14,
+    "created_at": "2025-08-26T14:21:31.273279",
+    "updated_at": "2025-08-26T14:21:31.273280"
+  },
+  {
+    "id": "daily_cust_008_20250819",
+    "customer_id": "cust_008",
+    "usage_date": "2025-08-19",
+    "usage_amount": 0.81,
+    "created_at": "2025-08-26T14:21:31.273283",
+    "updated_at": "2025-08-26T14:21:31.273283"
+  },
+  {
+    "id": "daily_cust_008_20250820",
+    "customer_id": "cust_008",
+    "usage_date": "2025-08-20",
+    "usage_amount": 0.76,
+    "created_at": "2025-08-26T14:21:31.273286",
+    "updated_at": "2025-08-26T14:21:31.273287"
+  },
+  {
+    "id": "daily_cust_008_20250821",
+    "customer_id": "cust_008",
+    "usage_date": "2025-08-21",
+    "usage_amount": 0.7,
+    "created_at": "2025-08-26T14:21:31.273290",
+    "updated_at": "2025-08-26T14:21:31.273290"
+  },
+  {
+    "id": "daily_cust_008_20250822",
+    "customer_id": "cust_008",
+    "usage_date": "2025-08-22",
+    "usage_amount": 0.78,
+    "created_at": "2025-08-26T14:21:31.273293",
+    "updated_at": "2025-08-26T14:21:31.273294"
+  },
+  {
+    "id": "daily_cust_009_20250818",
+    "customer_id": "cust_009",
+    "usage_date": "2025-08-18",
+    "usage_amount": 3.82,
+    "created_at": "2025-08-26T14:21:31.273359",
+    "updated_at": "2025-08-26T14:21:31.273359"
+  },
+  {
+    "id": "daily_cust_009_20250819",
+    "customer_id": "cust_009",
+    "usage_date": "2025-08-19",
+    "usage_amount": 3.57,
+    "created_at": "2025-08-26T14:21:31.273362",
+    "updated_at": "2025-08-26T14:21:31.273362"
+  },
+  {
+    "id": "daily_cust_009_20250820",
+    "customer_id": "cust_009",
+    "usage_date": "2025-08-20",
+    "usage_amount": 3.31,
+    "created_at": "2025-08-26T14:21:31.273365",
+    "updated_at": "2025-08-26T14:21:31.273366"
+  },
+  {
+    "id": "daily_cust_009_20250821",
+    "customer_id": "cust_009",
+    "usage_date": "2025-08-21",
+    "usage_amount": 3.18,
+    "created_at": "2025-08-26T14:21:31.273369",
+    "updated_at": "2025-08-26T14:21:31.273369"
+  },
+  {
+    "id": "daily_cust_009_20250822",
+    "customer_id": "cust_009",
+    "usage_date": "2025-08-22",
+    "usage_amount": 4.13,
+    "created_at": "2025-08-26T14:21:31.273372",
+    "updated_at": "2025-08-26T14:21:31.273373"
+  },
+  {
+    "id": "daily_cust_010_20250818",
+    "customer_id": "cust_010",
+    "usage_date": "2025-08-18",
+    "usage_amount": 14.0,
+    "created_at": "2025-08-26T14:21:31.273441",
+    "updated_at": "2025-08-26T14:21:31.273441"
+  },
+  {
+    "id": "daily_cust_010_20250819",
+    "customer_id": "cust_010",
+    "usage_date": "2025-08-19",
+    "usage_amount": 16.53,
+    "created_at": "2025-08-26T14:21:31.273444",
+    "updated_at": "2025-08-26T14:21:31.273445"
+  },
+  {
+    "id": "daily_cust_010_20250820",
+    "customer_id": "cust_010",
+    "usage_date": "2025-08-20",
+    "usage_amount": 18.99,
+    "created_at": "2025-08-26T14:21:31.273448",
+    "updated_at": "2025-08-26T14:21:31.273448"
+  },
+  {
+    "id": "daily_cust_010_20250821",
+    "customer_id": "cust_010",
+    "usage_date": "2025-08-21",
+    "usage_amount": 18.57,
+    "created_at": "2025-08-26T14:21:31.273451",
+    "updated_at": "2025-08-26T14:21:31.273452"
+  },
+  {
+    "id": "daily_cust_010_20250822",
+    "customer_id": "cust_010",
+    "usage_date": "2025-08-22",
+    "usage_amount": 18.75,
+    "created_at": "2025-08-26T14:21:31.273455",
+    "updated_at": "2025-08-26T14:21:31.273455"
+  },
+  {
+    "id": "daily_cust_010_20250823",
+    "customer_id": "cust_010",
+    "usage_date": "2025-08-23",
+    "usage_amount": 15.47,
+    "created_at": "2025-08-26T14:21:31.273458",
+    "updated_at": "2025-08-26T14:21:31.273458"
+  },
+  {
+    "id": "daily_cust_011_20250818",
+    "customer_id": "cust_011",
+    "usage_date": "2025-08-18",
+    "usage_amount": 33.07,
+    "created_at": "2025-08-26T14:21:31.273524",
+    "updated_at": "2025-08-26T14:21:31.273525"
+  },
+  {
+    "id": "daily_cust_011_20250819",
+    "customer_id": "cust_011",
+    "usage_date": "2025-08-19",
+    "usage_amount": 40.87,
+    "created_at": "2025-08-26T14:21:31.273528",
+    "updated_at": "2025-08-26T14:21:31.273528"
+  },
+  {
+    "id": "daily_cust_011_20250820",
+    "customer_id": "cust_011",
+    "usage_date": "2025-08-20",
+    "usage_amount": 44.81,
+    "created_at": "2025-08-26T14:21:31.273531",
+    "updated_at": "2025-08-26T14:21:31.273532"
+  },
+  {
+    "id": "daily_cust_011_20250821",
+    "customer_id": "cust_011",
+    "usage_date": "2025-08-21",
+    "usage_amount": 40.85,
+    "created_at": "2025-08-26T14:21:31.273535",
+    "updated_at": "2025-08-26T14:21:31.273535"
+  },
+  {
+    "id": "daily_cust_011_20250822",
+    "customer_id": "cust_011",
+    "usage_date": "2025-08-22",
+    "usage_amount": 39.91,
+    "created_at": "2025-08-26T14:21:31.273538",
+    "updated_at": "2025-08-26T14:21:31.273539"
+  },
+  {
+    "id": "daily_cust_011_20250823",
+    "customer_id": "cust_011",
+    "usage_date": "2025-08-23",
+    "usage_amount": 8.37,
+    "created_at": "2025-08-26T14:21:31.273541",
+    "updated_at": "2025-08-26T14:21:31.273542"
+  },
+  {
+    "id": "daily_cust_011_20250824",
+    "customer_id": "cust_011",
+    "usage_date": "2025-08-24",
+    "usage_amount": 3.57,
+    "created_at": "2025-08-26T14:21:31.273545",
+    "updated_at": "2025-08-26T14:21:31.273545"
+  },
+  {
+    "id": "daily_cust_012_20250818",
+    "customer_id": "cust_012",
+    "usage_date": "2025-08-18",
+    "usage_amount": 8.37,
+    "created_at": "2025-08-26T14:21:31.273610",
+    "updated_at": "2025-08-26T14:21:31.273611"
+  },
+  {
+    "id": "daily_cust_012_20250819",
+    "customer_id": "cust_012",
+    "usage_date": "2025-08-19",
+    "usage_amount": 8.82,
+    "created_at": "2025-08-26T14:21:31.273614",
+    "updated_at": "2025-08-26T14:21:31.273615"
+  },
+  {
+    "id": "daily_cust_012_20250820",
+    "customer_id": "cust_012",
+    "usage_date": "2025-08-20",
+    "usage_amount": 7.79,
+    "created_at": "2025-08-26T14:21:31.273618",
+    "updated_at": "2025-08-26T14:21:31.273619"
+  },
+  {
+    "id": "daily_cust_012_20250821",
+    "customer_id": "cust_012",
+    "usage_date": "2025-08-21",
+    "usage_amount": 7.77,
+    "created_at": "2025-08-26T14:21:31.273622",
+    "updated_at": "2025-08-26T14:21:31.273622"
+  },
+  {
+    "id": "daily_cust_012_20250822",
+    "customer_id": "cust_012",
+    "usage_date": "2025-08-22",
+    "usage_amount": 8.92,
+    "created_at": "2025-08-26T14:21:31.273625",
+    "updated_at": "2025-08-26T14:21:31.273626"
+  },
+  {
+    "id": "daily_cust_012_20250823",
+    "customer_id": "cust_012",
+    "usage_date": "2025-08-23",
+    "usage_amount": 2.24,
+    "created_at": "2025-08-26T14:21:31.273629",
+    "updated_at": "2025-08-26T14:21:31.273629"
+  },
+  {
+    "id": "daily_cust_012_20250824",
+    "customer_id": "cust_012",
+    "usage_date": "2025-08-24",
+    "usage_amount": 1.51,
+    "created_at": "2025-08-26T14:21:31.273632",
+    "updated_at": "2025-08-26T14:21:31.273633"
+  },
+  {
+    "id": "daily_cust_013_20250818",
+    "customer_id": "cust_013",
+    "usage_date": "2025-08-18",
+    "usage_amount": 5.38,
+    "created_at": "2025-08-26T14:21:31.273692",
+    "updated_at": "2025-08-26T14:21:31.273692"
+  },
+  {
+    "id": "daily_cust_013_20250819",
+    "customer_id": "cust_013",
+    "usage_date": "2025-08-19",
+    "usage_amount": 5.77,
+    "created_at": "2025-08-26T14:21:31.273695",
+    "updated_at": "2025-08-26T14:21:31.273696"
+  },
+  {
+    "id": "daily_cust_013_20250820",
+    "customer_id": "cust_013",
+    "usage_date": "2025-08-20",
+    "usage_amount": 5.28,
+    "created_at": "2025-08-26T14:21:31.273698",
+    "updated_at": "2025-08-26T14:21:31.273699"
+  },
+  {
+    "id": "daily_cust_013_20250821",
+    "customer_id": "cust_013",
+    "usage_date": "2025-08-21",
+    "usage_amount": 5.66,
+    "created_at": "2025-08-26T14:21:31.273701",
+    "updated_at": "2025-08-26T14:21:31.273702"
+  },
+  {
+    "id": "daily_cust_013_20250822",
+    "customer_id": "cust_013",
+    "usage_date": "2025-08-22",
+    "usage_amount": 5.83,
+    "created_at": "2025-08-26T14:21:31.273704",
+    "updated_at": "2025-08-26T14:21:31.273705"
+  },
+  {
+    "id": "daily_cust_014_20250818",
+    "customer_id": "cust_014",
+    "usage_date": "2025-08-18",
+    "usage_amount": 14.69,
+    "created_at": "2025-08-26T14:21:31.273766",
+    "updated_at": "2025-08-26T14:21:31.273767"
+  },
+  {
+    "id": "daily_cust_014_20250819",
+    "customer_id": "cust_014",
+    "usage_date": "2025-08-19",
+    "usage_amount": 15.41,
+    "created_at": "2025-08-26T14:21:31.273769",
+    "updated_at": "2025-08-26T14:21:31.273770"
+  },
+  {
+    "id": "daily_cust_014_20250820",
+    "customer_id": "cust_014",
+    "usage_date": "2025-08-20",
+    "usage_amount": 13.63,
+    "created_at": "2025-08-26T14:21:31.273772",
+    "updated_at": "2025-08-26T14:21:31.273773"
+  },
+  {
+    "id": "daily_cust_014_20250821",
+    "customer_id": "cust_014",
+    "usage_date": "2025-08-21",
+    "usage_amount": 13.63,
+    "created_at": "2025-08-26T14:21:31.273776",
+    "updated_at": "2025-08-26T14:21:31.273776"
+  },
+  {
+    "id": "daily_cust_014_20250822",
+    "customer_id": "cust_014",
+    "usage_date": "2025-08-22",
+    "usage_amount": 8.06,
+    "created_at": "2025-08-26T14:21:31.273779",
+    "updated_at": "2025-08-26T14:21:31.273779"
+  },
+  {
+    "id": "daily_cust_015_20250818",
+    "customer_id": "cust_015",
+    "usage_date": "2025-08-18",
+    "usage_amount": 3.7,
+    "created_at": "2025-08-26T14:21:31.273841",
+    "updated_at": "2025-08-26T14:21:31.273841"
+  },
+  {
+    "id": "daily_cust_015_20250819",
+    "customer_id": "cust_015",
+    "usage_date": "2025-08-19",
+    "usage_amount": 2.49,
+    "created_at": "2025-08-26T14:21:31.273844",
+    "updated_at": "2025-08-26T14:21:31.273845"
+  },
+  {
+    "id": "daily_cust_015_20250820",
+    "customer_id": "cust_015",
+    "usage_date": "2025-08-20",
+    "usage_amount": 4.81,
+    "created_at": "2025-08-26T14:21:31.273847",
+    "updated_at": "2025-08-26T14:21:31.273848"
+  },
+  {
+    "id": "daily_cust_015_20250821",
+    "customer_id": "cust_015",
+    "usage_date": "2025-08-21",
+    "usage_amount": 3.29,
+    "created_at": "2025-08-26T14:21:31.273850",
+    "updated_at": "2025-08-26T14:21:31.273851"
+  },
+  {
+    "id": "daily_cust_015_20250822",
+    "customer_id": "cust_015",
+    "usage_date": "2025-08-22",
+    "usage_amount": 2.94,
+    "created_at": "2025-08-26T14:21:31.273854",
+    "updated_at": "2025-08-26T14:21:31.273854"
+  },
+  {
+    "id": "daily_cust_016_20250818",
+    "customer_id": "cust_016",
+    "usage_date": "2025-08-18",
+    "usage_amount": 1.9,
+    "created_at": "2025-08-26T14:21:31.273921",
+    "updated_at": "2025-08-26T14:21:31.273921"
+  },
+  {
+    "id": "daily_cust_016_20250819",
+    "customer_id": "cust_016",
+    "usage_date": "2025-08-19",
+    "usage_amount": 2.44,
+    "created_at": "2025-08-26T14:21:31.273924",
+    "updated_at": "2025-08-26T14:21:31.273925"
+  },
+  {
+    "id": "daily_cust_016_20250820",
+    "customer_id": "cust_016",
+    "usage_date": "2025-08-20",
+    "usage_amount": 1.36,
+    "created_at": "2025-08-26T14:21:31.273928",
+    "updated_at": "2025-08-26T14:21:31.273928"
+  },
+  {
+    "id": "daily_cust_016_20250821",
+    "customer_id": "cust_016",
+    "usage_date": "2025-08-21",
+    "usage_amount": 1.77,
+    "created_at": "2025-08-26T14:21:31.273931",
+    "updated_at": "2025-08-26T14:21:31.273931"
+  },
+  {
+    "id": "daily_cust_016_20250822",
+    "customer_id": "cust_016",
+    "usage_date": "2025-08-22",
+    "usage_amount": 0.98,
+    "created_at": "2025-08-26T14:21:31.273934",
+    "updated_at": "2025-08-26T14:21:31.273935"
+  },
+  {
+    "id": "daily_cust_017_20250818",
+    "customer_id": "cust_017",
+    "usage_date": "2025-08-18",
+    "usage_amount": 1.71,
+    "created_at": "2025-08-26T14:21:31.274000",
+    "updated_at": "2025-08-26T14:21:31.274000"
+  },
+  {
+    "id": "daily_cust_017_20250819",
+    "customer_id": "cust_017",
+    "usage_date": "2025-08-19",
+    "usage_amount": 2.07,
+    "created_at": "2025-08-26T14:21:31.274003",
+    "updated_at": "2025-08-26T14:21:31.274005"
+  },
+  {
+    "id": "daily_cust_017_20250820",
+    "customer_id": "cust_017",
+    "usage_date": "2025-08-20",
+    "usage_amount": 2.51,
+    "created_at": "2025-08-26T14:21:31.274008",
+    "updated_at": "2025-08-26T14:21:31.274008"
+  },
+  {
+    "id": "daily_cust_017_20250821",
+    "customer_id": "cust_017",
+    "usage_date": "2025-08-21",
+    "usage_amount": 2.45,
+    "created_at": "2025-08-26T14:21:31.274011",
+    "updated_at": "2025-08-26T14:21:31.274012"
+  },
+  {
+    "id": "daily_cust_017_20250822",
+    "customer_id": "cust_017",
+    "usage_date": "2025-08-22",
+    "usage_amount": 1.81,
+    "created_at": "2025-08-26T14:21:31.274015",
+    "updated_at": "2025-08-26T14:21:31.274015"
+  },
+  {
+    "id": "daily_cust_018_20250818",
+    "customer_id": "cust_018",
+    "usage_date": "2025-08-18",
+    "usage_amount": 36.67,
+    "created_at": "2025-08-26T14:21:31.274079",
+    "updated_at": "2025-08-26T14:21:31.274079"
+  },
+  {
+    "id": "daily_cust_018_20250819",
+    "customer_id": "cust_018",
+    "usage_date": "2025-08-19",
+    "usage_amount": 41.71,
+    "created_at": "2025-08-26T14:21:31.274082",
+    "updated_at": "2025-08-26T14:21:31.274083"
+  },
+  {
+    "id": "daily_cust_018_20250820",
+    "customer_id": "cust_018",
+    "usage_date": "2025-08-20",
+    "usage_amount": 41.02,
+    "created_at": "2025-08-26T14:21:31.274086",
+    "updated_at": "2025-08-26T14:21:31.274086"
+  },
+  {
+    "id": "daily_cust_018_20250821",
+    "customer_id": "cust_018",
+    "usage_date": "2025-08-21",
+    "usage_amount": 42.44,
+    "created_at": "2025-08-26T14:21:31.274089",
+    "updated_at": "2025-08-26T14:21:31.274090"
+  },
+  {
+    "id": "daily_cust_018_20250822",
+    "customer_id": "cust_018",
+    "usage_date": "2025-08-22",
+    "usage_amount": 42.77,
+    "created_at": "2025-08-26T14:21:31.274093",
+    "updated_at": "2025-08-26T14:21:31.274093"
+  },
+  {
+    "id": "daily_cust_018_20250823",
+    "customer_id": "cust_018",
+    "usage_date": "2025-08-23",
+    "usage_amount": 42.48,
+    "created_at": "2025-08-26T14:21:31.274096",
+    "updated_at": "2025-08-26T14:21:31.274097"
+  },
+  {
+    "id": "daily_cust_019_20250818",
+    "customer_id": "cust_019",
+    "usage_date": "2025-08-18",
+    "usage_amount": 51.22,
+    "created_at": "2025-08-26T14:21:31.274160",
+    "updated_at": "2025-08-26T14:21:31.274161"
+  },
+  {
+    "id": "daily_cust_019_20250819",
+    "customer_id": "cust_019",
+    "usage_date": "2025-08-19",
+    "usage_amount": 50.07,
+    "created_at": "2025-08-26T14:21:31.274164",
+    "updated_at": "2025-08-26T14:21:31.274164"
+  },
+  {
+    "id": "daily_cust_019_20250820",
+    "customer_id": "cust_019",
+    "usage_date": "2025-08-20",
+    "usage_amount": 46.5,
+    "created_at": "2025-08-26T14:21:31.274167",
+    "updated_at": "2025-08-26T14:21:31.274167"
+  },
+  {
+    "id": "daily_cust_019_20250821",
+    "customer_id": "cust_019",
+    "usage_date": "2025-08-21",
+    "usage_amount": 55.16,
+    "created_at": "2025-08-26T14:21:31.274170",
+    "updated_at": "2025-08-26T14:21:31.274170"
+  },
+  {
+    "id": "daily_cust_019_20250822",
+    "customer_id": "cust_019",
+    "usage_date": "2025-08-22",
+    "usage_amount": 50.21,
+    "created_at": "2025-08-26T14:21:31.274173",
+    "updated_at": "2025-08-26T14:21:31.274173"
+  },
+  {
+    "id": "daily_cust_019_20250823",
+    "customer_id": "cust_019",
+    "usage_date": "2025-08-23",
+    "usage_amount": 33.94,
+    "created_at": "2025-08-26T14:21:31.274176",
+    "updated_at": "2025-08-26T14:21:31.274176"
+  },
+  {
+    "id": "daily_cust_020_20250818",
+    "customer_id": "cust_020",
+    "usage_date": "2025-08-18",
+    "usage_amount": 31.09,
+    "created_at": "2025-08-26T14:21:31.274232",
+    "updated_at": "2025-08-26T14:21:31.274233"
+  },
+  {
+    "id": "daily_cust_020_20250819",
+    "customer_id": "cust_020",
+    "usage_date": "2025-08-19",
+    "usage_amount": 37.33,
+    "created_at": "2025-08-26T14:21:31.274235",
+    "updated_at": "2025-08-26T14:21:31.274236"
+  },
+  {
+    "id": "daily_cust_020_20250820",
+    "customer_id": "cust_020",
+    "usage_date": "2025-08-20",
+    "usage_amount": 41.84,
+    "created_at": "2025-08-26T14:21:31.274238",
+    "updated_at": "2025-08-26T14:21:31.274239"
+  },
+  {
+    "id": "daily_cust_020_20250821",
+    "customer_id": "cust_020",
+    "usage_date": "2025-08-21",
+    "usage_amount": 37.82,
+    "created_at": "2025-08-26T14:21:31.274241",
+    "updated_at": "2025-08-26T14:21:31.274242"
+  },
+  {
+    "id": "daily_cust_020_20250822",
+    "customer_id": "cust_020",
+    "usage_date": "2025-08-22",
+    "usage_amount": 34.53,
+    "created_at": "2025-08-26T14:21:31.274245",
+    "updated_at": "2025-08-26T14:21:31.274245"
+  },
+  {
+    "id": "daily_cust_020_20250823",
+    "customer_id": "cust_020",
+    "usage_date": "2025-08-23",
+    "usage_amount": 5.36,
+    "created_at": "2025-08-26T14:21:31.274248",
+    "updated_at": "2025-08-26T14:21:31.274248"
+  },
+  {
+    "id": "daily_cust_021_20250818",
+    "customer_id": "cust_021",
+    "usage_date": "2025-08-18",
+    "usage_amount": 58.65,
+    "created_at": "2025-08-26T14:21:31.274315",
+    "updated_at": "2025-08-26T14:21:31.274315"
+  },
+  {
+    "id": "daily_cust_021_20250819",
+    "customer_id": "cust_021",
+    "usage_date": "2025-08-19",
+    "usage_amount": 75.25,
+    "created_at": "2025-08-26T14:21:31.274318",
+    "updated_at": "2025-08-26T14:21:31.274319"
+  },
+  {
+    "id": "daily_cust_021_20250820",
+    "customer_id": "cust_021",
+    "usage_date": "2025-08-20",
+    "usage_amount": 57.72,
+    "created_at": "2025-08-26T14:21:31.274322",
+    "updated_at": "2025-08-26T14:21:31.274322"
+  },
+  {
+    "id": "daily_cust_021_20250821",
+    "customer_id": "cust_021",
+    "usage_date": "2025-08-21",
+    "usage_amount": 59.11,
+    "created_at": "2025-08-26T14:21:31.274325",
+    "updated_at": "2025-08-26T14:21:31.274326"
+  },
+  {
+    "id": "daily_cust_021_20250822",
+    "customer_id": "cust_021",
+    "usage_date": "2025-08-22",
+    "usage_amount": 54.1,
+    "created_at": "2025-08-26T14:21:31.274328",
+    "updated_at": "2025-08-26T14:21:31.274329"
+  },
+  {
+    "id": "daily_cust_021_20250823",
+    "customer_id": "cust_021",
+    "usage_date": "2025-08-23",
+    "usage_amount": 0.03,
+    "created_at": "2025-08-26T14:21:31.274332",
+    "updated_at": "2025-08-26T14:21:31.274332"
+  },
+  {
+    "id": "daily_cust_021_20250824",
+    "customer_id": "cust_021",
+    "usage_date": "2025-08-24",
+    "usage_amount": 0.01,
+    "created_at": "2025-08-26T14:21:31.274335",
+    "updated_at": "2025-08-26T14:21:31.274336"
+  },
+  {
+    "id": "daily_cust_022_20250818",
+    "customer_id": "cust_022",
+    "usage_date": "2025-08-18",
+    "usage_amount": 11.67,
+    "created_at": "2025-08-26T14:21:31.274399",
+    "updated_at": "2025-08-26T14:21:31.274399"
+  },
+  {
+    "id": "daily_cust_022_20250819",
+    "customer_id": "cust_022",
+    "usage_date": "2025-08-19",
+    "usage_amount": 9.49,
+    "created_at": "2025-08-26T14:21:31.274402",
+    "updated_at": "2025-08-26T14:21:31.274403"
+  },
+  {
+    "id": "daily_cust_022_20250820",
+    "customer_id": "cust_022",
+    "usage_date": "2025-08-20",
+    "usage_amount": 21.16,
+    "created_at": "2025-08-26T14:21:31.274405",
+    "updated_at": "2025-08-26T14:21:31.274406"
+  },
+  {
+    "id": "daily_cust_022_20250821",
+    "customer_id": "cust_022",
+    "usage_date": "2025-08-21",
+    "usage_amount": 20.08,
+    "created_at": "2025-08-26T14:21:31.274409",
+    "updated_at": "2025-08-26T14:21:31.274409"
+  },
+  {
+    "id": "daily_cust_022_20250822",
+    "customer_id": "cust_022",
+    "usage_date": "2025-08-22",
+    "usage_amount": 12.81,
+    "created_at": "2025-08-26T14:21:31.274412",
+    "updated_at": "2025-08-26T14:21:31.274413"
+  },
+  {
+    "id": "daily_cust_023_20250818",
+    "customer_id": "cust_023",
+    "usage_date": "2025-08-18",
+    "usage_amount": 14.89,
+    "created_at": "2025-08-26T14:21:31.274477",
+    "updated_at": "2025-08-26T14:21:31.274477"
+  },
+  {
+    "id": "daily_cust_023_20250819",
+    "customer_id": "cust_023",
+    "usage_date": "2025-08-19",
+    "usage_amount": 19.38,
+    "created_at": "2025-08-26T14:21:31.274480",
+    "updated_at": "2025-08-26T14:21:31.274481"
+  },
+  {
+    "id": "daily_cust_023_20250820",
+    "customer_id": "cust_023",
+    "usage_date": "2025-08-20",
+    "usage_amount": 21.3,
+    "created_at": "2025-08-26T14:21:31.274483",
+    "updated_at": "2025-08-26T14:21:31.274484"
+  },
+  {
+    "id": "daily_cust_023_20250821",
+    "customer_id": "cust_023",
+    "usage_date": "2025-08-21",
+    "usage_amount": 25.51,
+    "created_at": "2025-08-26T14:21:31.274487",
+    "updated_at": "2025-08-26T14:21:31.274487"
+  },
+  {
+    "id": "daily_cust_023_20250822",
+    "customer_id": "cust_023",
+    "usage_date": "2025-08-22",
+    "usage_amount": 26.55,
+    "created_at": "2025-08-26T14:21:31.274490",
+    "updated_at": "2025-08-26T14:21:31.274491"
+  },
+  {
+    "id": "daily_cust_023_20250823",
+    "customer_id": "cust_023",
+    "usage_date": "2025-08-23",
+    "usage_amount": 7.57,
+    "created_at": "2025-08-26T14:21:31.274493",
+    "updated_at": "2025-08-26T14:21:31.274494"
+  },
+  {
+    "id": "daily_cust_024_20250818",
+    "customer_id": "cust_024",
+    "usage_date": "2025-08-18",
+    "usage_amount": 9.5,
+    "created_at": "2025-08-26T14:21:31.274566",
+    "updated_at": "2025-08-26T14:21:31.274567"
+  },
+  {
+    "id": "daily_cust_024_20250819",
+    "customer_id": "cust_024",
+    "usage_date": "2025-08-19",
+    "usage_amount": 12.48,
+    "created_at": "2025-08-26T14:21:31.274570",
+    "updated_at": "2025-08-26T14:21:31.274570"
+  },
+  {
+    "id": "daily_cust_024_20250820",
+    "customer_id": "cust_024",
+    "usage_date": "2025-08-20",
+    "usage_amount": 12.65,
+    "created_at": "2025-08-26T14:21:31.274574",
+    "updated_at": "2025-08-26T14:21:31.274574"
+  },
+  {
+    "id": "daily_cust_024_20250821",
+    "customer_id": "cust_024",
+    "usage_date": "2025-08-21",
+    "usage_amount": 13.31,
+    "created_at": "2025-08-26T14:21:31.274577",
+    "updated_at": "2025-08-26T14:21:31.274577"
+  },
+  {
+    "id": "daily_cust_024_20250822",
+    "customer_id": "cust_024",
+    "usage_date": "2025-08-22",
+    "usage_amount": 11.03,
+    "created_at": "2025-08-26T14:21:31.274580",
+    "updated_at": "2025-08-26T14:21:31.274581"
+  },
+  {
+    "id": "daily_cust_024_20250823",
+    "customer_id": "cust_024",
+    "usage_date": "2025-08-23",
+    "usage_amount": 5.74,
+    "created_at": "2025-08-26T14:21:31.274584",
+    "updated_at": "2025-08-26T14:21:31.274584"
+  },
+  {
+    "id": "daily_cust_025_20250818",
+    "customer_id": "cust_025",
+    "usage_date": "2025-08-18",
+    "usage_amount": 47.44,
+    "created_at": "2025-08-26T14:21:31.274646",
+    "updated_at": "2025-08-26T14:21:31.274647"
+  },
+  {
+    "id": "daily_cust_025_20250819",
+    "customer_id": "cust_025",
+    "usage_date": "2025-08-19",
+    "usage_amount": 42.37,
+    "created_at": "2025-08-26T14:21:31.274649",
+    "updated_at": "2025-08-26T14:21:31.274650"
+  },
+  {
+    "id": "daily_cust_025_20250820",
+    "customer_id": "cust_025",
+    "usage_date": "2025-08-20",
+    "usage_amount": 54.1,
+    "created_at": "2025-08-26T14:21:31.274653",
+    "updated_at": "2025-08-26T14:21:31.274653"
+  },
+  {
+    "id": "daily_cust_025_20250821",
+    "customer_id": "cust_025",
+    "usage_date": "2025-08-21",
+    "usage_amount": 49.14,
+    "created_at": "2025-08-26T14:21:31.274656",
+    "updated_at": "2025-08-26T14:21:31.274656"
+  },
+  {
+    "id": "daily_cust_025_20250822",
+    "customer_id": "cust_025",
+    "usage_date": "2025-08-22",
+    "usage_amount": 56.83,
+    "created_at": "2025-08-26T14:21:31.274659",
+    "updated_at": "2025-08-26T14:21:31.274659"
+  },
+  {
+    "id": "daily_cust_026_20250819",
+    "customer_id": "cust_026",
+    "usage_date": "2025-08-19",
+    "usage_amount": 3.16,
+    "created_at": "2025-08-26T14:21:31.274716",
+    "updated_at": "2025-08-26T14:21:31.274717"
+  },
+  {
+    "id": "daily_cust_026_20250821",
+    "customer_id": "cust_026",
+    "usage_date": "2025-08-21",
+    "usage_amount": 4.15,
+    "created_at": "2025-08-26T14:21:31.274721",
+    "updated_at": "2025-08-26T14:21:31.274721"
+  },
+  {
+    "id": "daily_cust_026_20250822",
+    "customer_id": "cust_026",
+    "usage_date": "2025-08-22",
+    "usage_amount": 51.46,
+    "created_at": "2025-08-26T14:21:31.274724",
+    "updated_at": "2025-08-26T14:21:31.274724"
+  },
+  {
+    "id": "daily_cust_026_20250823",
+    "customer_id": "cust_026",
+    "usage_date": "2025-08-23",
+    "usage_amount": 2.71,
+    "created_at": "2025-08-26T14:21:31.274727",
+    "updated_at": "2025-08-26T14:21:31.274727"
+  },
+  {
+    "id": "daily_cust_027_20250818",
+    "customer_id": "cust_027",
+    "usage_date": "2025-08-18",
+    "usage_amount": 12.46,
+    "created_at": "2025-08-26T14:21:31.274789",
+    "updated_at": "2025-08-26T14:21:31.274790"
+  },
+  {
+    "id": "daily_cust_027_20250819",
+    "customer_id": "cust_027",
+    "usage_date": "2025-08-19",
+    "usage_amount": 20.08,
+    "created_at": "2025-08-26T14:21:31.274793",
+    "updated_at": "2025-08-26T14:21:31.274793"
+  },
+  {
+    "id": "daily_cust_027_20250820",
+    "customer_id": "cust_027",
+    "usage_date": "2025-08-20",
+    "usage_amount": 21.03,
+    "created_at": "2025-08-26T14:21:31.274798",
+    "updated_at": "2025-08-26T14:21:31.274798"
+  },
+  {
+    "id": "daily_cust_027_20250821",
+    "customer_id": "cust_027",
+    "usage_date": "2025-08-21",
+    "usage_amount": 22.89,
+    "created_at": "2025-08-26T14:21:31.274802",
+    "updated_at": "2025-08-26T14:21:31.274803"
+  },
+  {
+    "id": "daily_cust_027_20250822",
+    "customer_id": "cust_027",
+    "usage_date": "2025-08-22",
+    "usage_amount": 23.2,
+    "created_at": "2025-08-26T14:21:31.274806",
+    "updated_at": "2025-08-26T14:21:31.274806"
+  },
+  {
+    "id": "daily_cust_027_20250823",
+    "customer_id": "cust_027",
+    "usage_date": "2025-08-23",
+    "usage_amount": 6.05,
+    "created_at": "2025-08-26T14:21:31.274809",
+    "updated_at": "2025-08-26T14:21:31.274810"
+  },
+  {
+    "id": "daily_cust_028_20250818",
+    "customer_id": "cust_028",
+    "usage_date": "2025-08-18",
+    "usage_amount": 6.12,
+    "created_at": "2025-08-26T14:21:31.274873",
+    "updated_at": "2025-08-26T14:21:31.274873"
+  },
+  {
+    "id": "daily_cust_028_20250819",
+    "customer_id": "cust_028",
+    "usage_date": "2025-08-19",
+    "usage_amount": 6.44,
+    "created_at": "2025-08-26T14:21:31.274876",
+    "updated_at": "2025-08-26T14:21:31.274877"
+  },
+  {
+    "id": "daily_cust_028_20250820",
+    "customer_id": "cust_028",
+    "usage_date": "2025-08-20",
+    "usage_amount": 5.53,
+    "created_at": "2025-08-26T14:21:31.274879",
+    "updated_at": "2025-08-26T14:21:31.274880"
+  },
+  {
+    "id": "daily_cust_028_20250821",
+    "customer_id": "cust_028",
+    "usage_date": "2025-08-21",
+    "usage_amount": 5.7,
+    "created_at": "2025-08-26T14:21:31.274883",
+    "updated_at": "2025-08-26T14:21:31.274883"
+  },
+  {
+    "id": "daily_cust_028_20250822",
+    "customer_id": "cust_028",
+    "usage_date": "2025-08-22",
+    "usage_amount": 6.41,
+    "created_at": "2025-08-26T14:21:31.274886",
+    "updated_at": "2025-08-26T14:21:31.274887"
+  },
+  {
+    "id": "daily_cust_029_20250820",
+    "customer_id": "cust_029",
+    "usage_date": "2025-08-20",
+    "usage_amount": 25.66,
+    "created_at": "2025-08-26T14:21:31.274956",
+    "updated_at": "2025-08-26T14:21:31.274957"
+  },
+  {
+    "id": "daily_cust_029_20250821",
+    "customer_id": "cust_029",
+    "usage_date": "2025-08-21",
+    "usage_amount": 24.42,
+    "created_at": "2025-08-26T14:21:31.274959",
+    "updated_at": "2025-08-26T14:21:31.274960"
+  },
+  {
+    "id": "daily_cust_029_20250822",
+    "customer_id": "cust_029",
+    "usage_date": "2025-08-22",
+    "usage_amount": 25.81,
+    "created_at": "2025-08-26T14:21:31.274963",
+    "updated_at": "2025-08-26T14:21:31.274964"
+  },
+  {
+    "id": "daily_cust_029_20250823",
+    "customer_id": "cust_029",
+    "usage_date": "2025-08-23",
+    "usage_amount": 22.94,
+    "created_at": "2025-08-26T14:21:31.274966",
+    "updated_at": "2025-08-26T14:21:31.274967"
+  },
+  {
+    "id": "daily_cust_030_20250818",
+    "customer_id": "cust_030",
+    "usage_date": "2025-08-18",
+    "usage_amount": 2.49,
+    "created_at": "2025-08-26T14:21:31.275030",
+    "updated_at": "2025-08-26T14:21:31.275031"
+  },
+  {
+    "id": "daily_cust_030_20250819",
+    "customer_id": "cust_030",
+    "usage_date": "2025-08-19",
+    "usage_amount": 29.21,
+    "created_at": "2025-08-26T14:21:31.275034",
+    "updated_at": "2025-08-26T14:21:31.275034"
+  },
+  {
+    "id": "daily_cust_030_20250820",
+    "customer_id": "cust_030",
+    "usage_date": "2025-08-20",
+    "usage_amount": 28.48,
+    "created_at": "2025-08-26T14:21:31.275037",
+    "updated_at": "2025-08-26T14:21:31.275038"
+  },
+  {
+    "id": "daily_cust_030_20250821",
+    "customer_id": "cust_030",
+    "usage_date": "2025-08-21",
+    "usage_amount": 27.26,
+    "created_at": "2025-08-26T14:21:31.275041",
+    "updated_at": "2025-08-26T14:21:31.275041"
+  },
+  {
+    "id": "daily_cust_030_20250822",
+    "customer_id": "cust_030",
+    "usage_date": "2025-08-22",
+    "usage_amount": 17.75,
+    "created_at": "2025-08-26T14:21:31.275044",
+    "updated_at": "2025-08-26T14:21:31.275045"
+  },
+  {
+    "id": "daily_cust_031_20250818",
+    "customer_id": "cust_031",
+    "usage_date": "2025-08-18",
+    "usage_amount": 36.96,
+    "created_at": "2025-08-26T14:21:31.275107",
+    "updated_at": "2025-08-26T14:21:31.275108"
+  },
+  {
+    "id": "daily_cust_031_20250819",
+    "customer_id": "cust_031",
+    "usage_date": "2025-08-19",
+    "usage_amount": 27.18,
+    "created_at": "2025-08-26T14:21:31.275111",
+    "updated_at": "2025-08-26T14:21:31.275111"
+  },
+  {
+    "id": "daily_cust_031_20250820",
+    "customer_id": "cust_031",
+    "usage_date": "2025-08-20",
+    "usage_amount": 36.37,
+    "created_at": "2025-08-26T14:21:31.275114",
+    "updated_at": "2025-08-26T14:21:31.275115"
+  },
+  {
+    "id": "daily_cust_031_20250821",
+    "customer_id": "cust_031",
+    "usage_date": "2025-08-21",
+    "usage_amount": 43.29,
+    "created_at": "2025-08-26T14:21:31.275117",
+    "updated_at": "2025-08-26T14:21:31.275118"
+  },
+  {
+    "id": "daily_cust_031_20250822",
+    "customer_id": "cust_031",
+    "usage_date": "2025-08-22",
+    "usage_amount": 42.17,
+    "created_at": "2025-08-26T14:21:31.275121",
+    "updated_at": "2025-08-26T14:21:31.275121"
+  },
+  {
+    "id": "daily_cust_032_20250818",
+    "customer_id": "cust_032",
+    "usage_date": "2025-08-18",
+    "usage_amount": 25.36,
+    "created_at": "2025-08-26T14:21:31.275184",
+    "updated_at": "2025-08-26T14:21:31.275185"
+  },
+  {
+    "id": "daily_cust_032_20250819",
+    "customer_id": "cust_032",
+    "usage_date": "2025-08-19",
+    "usage_amount": 39.44,
+    "created_at": "2025-08-26T14:21:31.275187",
+    "updated_at": "2025-08-26T14:21:31.275188"
+  },
+  {
+    "id": "daily_cust_032_20250820",
+    "customer_id": "cust_032",
+    "usage_date": "2025-08-20",
+    "usage_amount": 39.27,
+    "created_at": "2025-08-26T14:21:31.275190",
+    "updated_at": "2025-08-26T14:21:31.275191"
+  },
+  {
+    "id": "daily_cust_032_20250821",
+    "customer_id": "cust_032",
+    "usage_date": "2025-08-21",
+    "usage_amount": 33.32,
+    "created_at": "2025-08-26T14:21:31.275193",
+    "updated_at": "2025-08-26T14:21:31.275194"
+  },
+  {
+    "id": "daily_cust_032_20250822",
+    "customer_id": "cust_032",
+    "usage_date": "2025-08-22",
+    "usage_amount": 31.75,
+    "created_at": "2025-08-26T14:21:31.275197",
+    "updated_at": "2025-08-26T14:21:31.275197"
+  },
+  {
+    "id": "daily_cust_032_20250823",
+    "customer_id": "cust_032",
+    "usage_date": "2025-08-23",
+    "usage_amount": 10.44,
+    "created_at": "2025-08-26T14:21:31.275200",
+    "updated_at": "2025-08-26T14:21:31.275200"
+  }
+]
